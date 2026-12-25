@@ -846,7 +846,7 @@ function lockFail(){if(noLock)return;lockFails++;if(lockFails>=4){noLock=true;to
 function tryLock(){if(!started||modal||noLock)return;try{const p=cv.requestPointerLock&&cv.requestPointerLock();if(p&&p.catch)p.catch(lockFail);}catch(e){lockFail();}}
 document.addEventListener('pointerlockerror',lockFail);
 let skipMv=0,lastMv=0;
-document.addEventListener('pointerlockchange',()=>{P.locked=document.pointerLockElement===cv;if(P.locked){lockFails=0;noLock=false;}skipMv=4;if(!P.locked&&started&&!modal&&!pauseOv)showPause();});
+document.addEventListener('pointerlockchange',()=>{P.locked=document.pointerLockElement===cv;if(P.locked){lockFails=0;noLock=false;}skipMv=4;if(!P.locked&&started&&!modal&&!pauseOv&&!CINE.on)showPause();});
 document.addEventListener('mousemove',e=>{if(modal||paused||!started)return;if(!P.locked&&!(noLock&&drag))return;
   /* filtro anti-saltos: Chrome a veces manda un movimiento enorme al capturar el mouse o al llegar al borde de la pantalla */
   const now=performance.now();if(skipMv>0){skipMv--;lastMv=now;return;}
@@ -875,7 +875,7 @@ addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.a
 renderer.setSize(innerWidth,innerHeight);
 
 let pauseOv=null;
-function showPause(){if(pauseOv)return;paused=true;pauseOv=h('div',{class:'ov'},h('div',{class:'md'},h('h2',{text:'Pausa'}),h('p',{text:'El tiempo del juego está detenido.'}),
+function showPause(){if(pauseOv||CINE.on)return;paused=true;pauseOv=h('div',{class:'ov'},h('div',{class:'md'},h('h2',{text:'Pausa'}),h('p',{text:'El tiempo del juego está detenido.'}),
   h('button',{class:'pri',onclick:()=>{hidePause();tryLock();}},'Continuar'),h('button',{onclick:()=>{save();nubeSube(true);toast('Partida guardada');}},'Guardar ahora'),h('a',{class:'btn',href:HUB_URL},'‹ Volver al Hub')));document.body.append(pauseOv);}
 function hidePause(){if(pauseOv){pauseOv.remove();pauseOv=null;}paused=false;}
 function openModal(kind,node,wide){closeModal(true);try{document.exitPointerLock&&document.exitPointerLock();}catch(e){}keys.clear();P.aim=false;onLeft(false);
@@ -3050,7 +3050,7 @@ async function beginGame(mode){
   setP(100,'¡Listo!');await tick();
   if(menuEl){menuEl.remove();menuEl=null;}
   ld.style.transition='opacity .4s';ld.style.opacity=0;setTimeout(()=>ld.remove(),420);
-  document.body.classList.add('playing');started=true;AUTH.cbs=[];try{AC&&AC.resume&&AC.resume();}catch(e){}tryLock();
+  document.body.classList.add('playing');started=true;AUTH.cbs=[];try{AC&&AC.resume&&AC.resume();}catch(e){}if(mode!=='new'||window.__sinIntro)tryLock();
   if(mode==='new'&&!window.__sinIntro){await CINE.play(INTRO);S.storyI=0;tryLock();}
   if(had)toast('Partida cargada · '+$$(S.cash)+' · día '+S.day);else{toast('¡Bienvenido! Tu objetivo está arriba a la derecha.',4000);}
   save();
@@ -3152,7 +3152,7 @@ function hud(){
   updateReq();
 }
 /* pausa con más opciones */
-function showPause(){if(pauseOv)return;paused=true;pauseOv=h('div',{class:'ov'},h('div',{class:'md'},h('h2',{text:'Pausa'}),h('p',{text:'El tiempo del juego está detenido.'}),
+function showPause(){if(pauseOv||CINE.on)return;paused=true;pauseOv=h('div',{class:'ov'},h('div',{class:'md'},h('h2',{text:'Pausa'}),h('p',{text:'El tiempo del juego está detenido.'}),
   h('button',{class:'pri',onclick:()=>{hidePause();tryLock();}},'Continuar'),h('button',{onclick:()=>{save();toast('Partida guardada');}},'Guardar ahora'),
   h('button',{onclick:()=>{hidePause();openSettings(()=>{});}},'Configuración'),
   h('button',{onclick:()=>{save();location.reload();}},'Guardar y volver al menú'),h('a',{class:'btn',href:HUB_URL},'‹ Volver al Hub')));document.body.append(pauseOv);}
