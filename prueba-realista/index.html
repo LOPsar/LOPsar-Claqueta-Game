@@ -6,7 +6,7 @@
 <div id="in"><div><h1>¿Y si la gente del juego fuera así?</h1><p>Es solo una prueba: una calle de noche con un rodaje en marcha. El juego sigue igual y tu partida no se toca.</p><p id="car">Cargando personas…</p><button id="go" disabled>Entrar</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>(()=>{'use strict';
-const T=THREE,$=s=>document.querySelector(s),R=(()=>{let a=77;return()=>(a=(a*16807)%2147483647)/2147483647})(),tel=matchMedia('(pointer:coarse)').matches,PER='../../lopsar-luminaria-x/personas/';
+const T=THREE,$=s=>document.querySelector(s),R=(()=>{let a=77;return()=>(a=(a*16807)%2147483647)/2147483647})(),tel=matchMedia('(pointer:coarse)').matches,PER=/github\.io$/.test(location.hostname)?'/LOPsar-Luminaria-X/personas/':'../../lopsar-luminaria-x/personas/';
 const r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio,tel?1.25:1.5));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(r.domElement);
 const s=new T.Scene();s.background=new T.Color('#0b1022');s.fog=new T.FogExp2('#0d1226',.018);const cam=new T.PerspectiveCamera(62,1,.05,140);
 const tam=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',tam);
