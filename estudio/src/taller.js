@@ -7,6 +7,8 @@ export const U={uA:{value:null},uN:{value:null},uNoche:{value:0},uMoja:{value:0}
 export const matVidrio=new THREE.MeshPhysicalMaterial({color:0xbfd0d2,roughness:.03,metalness:0,transparent:true,opacity:.16,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false});
 export let matMundo,matVent,matLet,matHojas;
 async function imagen(u){const b=await(await fetch(u)).blob();return createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});}
+// las luces que no llegan a un punto no se calculan en ese punto
+{const C=THREE.ShaderChunk,a=C.lights_fragment_begin,q='RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',k=a.split(q);if(k.length===4)C.lights_fragment_begin=k[0]+'if(directLight.visible){'+q+'}'+k[1]+'if(directLight.visible){'+q+'}'+k[2]+q+k[3];}
 export async function cargaMateriales(rend,cal,sube){
   CAPAS=await(await fetch(R+'capas.json')).json();CAPAS.forEach((c,i)=>CAPA[c.id]=i);const n=CAPAS.length;
   const arr=async(pre,s,srgb)=>{const c=document.createElement('canvas');c.width=c.height=s*2;const g=c.getContext('2d',{willReadFrequently:true}),o=new Uint8Array(n*s*s*4);
@@ -98,7 +100,7 @@ export class Taller{
   choca(x,y,z,w,h,d,tag){const p=this.w(x,z);const c=Math.abs(this.c),s=Math.abs(this.s),W=w*c+d*s,D=w*s+d*c;this.col.push({x0:p[0]-W/2,x1:p[0]+W/2,z0:p[1]-D/2,z1:p[1]+D/2,y0:this.oy+y,y1:this.oy+y+h,tag:tag===true||tag===undefined?0:tag});return this;}
   accion(x,y,z,r,o){const p=this.w(x,z);this.act.push({x:p[0],y:this.oy+y,z:p[1],r,...o});return this;}
   malla(){const g=new THREE.Group(),mk=(L,mat,xn,xs,yn,ys,norm,ty)=>{if(!L.n)return null;const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(L.P,3));const N=new Int8Array(L.n*3);for(let i=0;i<N.length;i++)N[i]=Math.round(L.N[i]*127);q.setAttribute('normal',new THREE.BufferAttribute(N,3,true));q.setAttribute('uv',new THREE.Float32BufferAttribute(L.UV,2));q.setAttribute(xn,norm?new THREE.BufferAttribute(new Uint8Array(L.X),xs,true):new THREE.Float32BufferAttribute(L.X,xs));q.setAttribute(yn,ys===1?new THREE.BufferAttribute(new Uint8Array(L.Y),1,false):new THREE.Float32BufferAttribute(L.Y,ys));q.setIndex(L.n>65535?new THREE.Uint32BufferAttribute(L.I,1):new THREE.Uint16BufferAttribute(L.I,1));q.computeBoundingSphere();const m=new THREE.Mesh(q,mat);m.matrixAutoUpdate=false;m.receiveShadow=true;g.add(m);return m;};
-    const a=mk(this.a,matMundo,'tinte',4,'capa',1,true);if(a)a.castShadow=true;{const m=mk(this.v,matVent,'dat',4,'tam',2,false);if(m)m.castShadow=true;}{const L=this.g;if(L.n){L.Y=new Array(L.n).fill(0);const m=mk(L,matVidrio,'x1',4,'x2',1,false);m.renderOrder=4;m.receiveShadow=false;}}if(this.l.length)g.add(rotulos(this.l));return g;}
+    const a=mk(this.a,matMundo,'tinte',4,'capa',1,true);if(a){a.castShadow=true;a.userData.pre=1;}{const m=mk(this.v,matVent,'dat',4,'tam',2,false);if(m)m.castShadow=true;}{const L=this.g;if(L.n){L.Y=new Array(L.n).fill(0);const m=mk(L,matVidrio,'x1',4,'x2',1,false);m.renderOrder=4;m.receiveShadow=false;}}if(this.l.length)g.add(rotulos(this.l));return g;}
 }
 // ---------- rótulos
 const FU={serif:'"Instrument Serif",Georgia,serif',sans:'"Inter Tight",system-ui,sans-serif',barl:'"Barlow Condensed","Arial Narrow",sans-serif'};
