@@ -1456,5 +1456,17 @@
 "Abre el juego desde ese ícono nuevo.": "Open the game from that new icon.",
 "Entra aquí otra vez y toca Descargar.": "Come back here and tap Download.",
 "Descarga la versión de teléfono completa. Usa Wi-Fi y no cierres el juego hasta que termine.": "Downloads the full phone version. Use Wi-Fi and keep the game open until it finishes.",
-"Descarga la versión de compu completa en este navegador. Después abre el mismo enlace o el ícono, aunque no haya internet.": "Downloads the full computer version into this browser. Then open the same link or the icon, even with no internet."
+"Descarga la versión de compu completa en este navegador. Después abre el mismo enlace o el ícono, aunque no haya internet.": "Downloads the full computer version into this browser. Then open the same link or the icon, even with no internet.",
+"Tu partida se guarda en esta compu.": "Your game is saved on this computer.",
+"Copia de la partida": "Save backup",
+"Para pasarla a otro aparato o al juego descargado.": "To move it to another device or to the downloaded game.",
+"Guardar copia": "Save backup file",
+"Abrir copia": "Open backup file",
+"Tarjeta gráfica": "Graphics card",
+". Es la integrada: si tu compu tiene otra más potente, el juego irá mejor en la versión descargable.": ". This is the integrated one: if your computer has a stronger card, the downloadable version will run better.",
+"Todavía no hay partida guardada.": "There is no saved game yet.",
+"Ese archivo no es una copia de este juego.": "That file is not a backup of this game.",
+"¿Usar esta copia?": "Use this backup?",
+"Reemplaza la partida que tienes guardada aquí.": "It replaces the game saved here.",
+"Usar la copia": "Use backup"
 }

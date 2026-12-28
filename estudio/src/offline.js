@@ -1,9 +1,9 @@
 // Descarga del juego completo para jugar sin internet, y puesta al día de lo ya descargado.
-import {h,MOVIL,opc} from './base.js';
+import {h,MOVIL,opc,APP} from './base.js';
 import {tr} from './idioma.js';
 import {ventana,aviso} from './ui.js';
 const C='claqueta-estudio',K='claqueta2_offline',U=p=>new URL('../'+p,import.meta.url).href;
-export const puede=()=>'serviceWorker' in navigator&&'caches' in window&&window.isSecureContext;
+export const puede=()=>!APP&&'serviceWorker' in navigator&&'caches' in window&&window.isSecureContext;
 export const tiene=()=>!!localStorage.getItem(K);
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;});
 const app=()=>navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;

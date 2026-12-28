@@ -11,5 +11,5 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;c
   const k=q.mode==='navigate'?new URL('index.html',self.registration.scope).href:u.origin+u.pathname;
   e.respondWith((async()=>{const c=await caches.open(C);
     if(FIJO.test(u.pathname)){const r=await c.match(k);if(r)return trozo(q,r);return fetch(q);}
-    try{return await Promise.race([fetch(q),new Promise((_,b)=>setTimeout(()=>c.match(k).then(r=>r&&b(new Error('lento'))),5000))]);}
+    try{return await Promise.race([fetch(u.href,{cache:'no-cache',credentials:'same-origin'}),new Promise((_,b)=>setTimeout(()=>c.match(k).then(r=>r&&b(new Error('lento'))),5000))]);}
     catch(x){const r=await c.match(k);if(r)return r;throw x;}})());});

@@ -6,6 +6,7 @@ export function azar(s){let a=s>>>0;const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 // Dos versiones del mismo juego: compu y teléfono. Se elige sola; ?version=telefono o ?version=compu la fuerza.
 const vq=new URLSearchParams(location.search).get('version');
 export const MOVIL=vq==='telefono'||vq!=='compu'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+export const APP=location.protocol==='juego:';
 export const REC=(d)=>new URL(MOVIL?'../rec/movil/'+d:'../rec/'+d,import.meta.url).href;
 export const $$=n=>'$'+Math.round(n).toLocaleString('en-US');
 export const ev={m:{},on(n,f){(this.m[n]=this.m[n]||[]).push(f);return f;},emit(n,...a){(this.m[n]||[]).slice().forEach(f=>f(...a));}};
