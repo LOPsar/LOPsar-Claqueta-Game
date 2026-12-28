@@ -35,7 +35,9 @@ while time.time()-T0<TOP:
             e=js("(()=>{const f=[...mCA.fijos].find(([a])=>a.t==='chepe');const b=mMU.sitio.bar.W(0,1.4);return[b[0],b[1],f?1:0]})()");viaja(e[0],e[1]);sim(2);dice('chepe en el bar',js("[...mCA.fijos.keys()].some(a=>a.t==='chepe')"));habla('chepe',['Cuénteme de esa noche'])
             habla('chepe',['entrevistarlo' if VIA=='cam' else 'Armado'])
         else:
-            js("mE.gasta(1800);mE.S.arm.pis=1;mE.S.arm.ammo=40;mTR.ponHot('pis');0")
+            e=js("mMU.sitio.estudio.W(-11,-24)");viaja(*e);sim(1.5)
+            if js("mE.S.cash")<720:encargo();continue
+            js("(()=>{for(const f of mAC.CERCA)for(const c of [].concat(f()||[]))if(c&&/Flaco/.test(c.txt))c.fn()})();0");pg.wait_for_timeout(100);js("[...document.querySelectorAll('.vent button')].find(b=>/650/.test(b.textContent))?.click();0");cierra();est('compró pistola: '+str(js("mE.S.arm.pis")))
     elif st==9:
         if VIA=='cam':
             j=js("(()=>{const j=mE.S.jobs.find(j=>j.esp==='confes');return j?j.id:0})()")

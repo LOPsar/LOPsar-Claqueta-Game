@@ -70,7 +70,7 @@ def rodaje(j):
         ap="(()=>{const R=mTR.RS;if(R&&!R.fin)B.ap(R.su,R.t.tt)})();0"
         js(ap);sim(.6);js(ap);sim(.5)
         js("mTR.tomaClic('clic');0")
-        if not js("mC.CAM.rec"):dice('!! no graba',q[2],t['tt'],t['n'],js("JSON.stringify([mP.P.item,mC.CAM.visor,mAC.H.toma()&&mAC.H.toma().req])"))
+        if not js("mC.CAM.rec"):dice('!! no graba',q[2],t['tt'],t['n'],js("JSON.stringify([mP.P.sinControl,mP.P.caido,mP.P.apunta,mEN.M.der,!!document.querySelector(\".vent\"),J.cine,J.pausa,mP.P.item,mC.CAM.visor,mAC.H.toma()&&mAC.H.toma().req])"))
         g=0
         while js("!!(mTR.RS&&!mTR.RS.fin&&mTR.RS.i===%d)"%t['i']) and g<14:
             js(ap+(";mP.P.v=.8;0" if t['tt']=='mov' else ''));

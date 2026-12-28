@@ -50,7 +50,7 @@ let cand=null;const v=V3();function busca(){cand=null;if(P.sinControl||J.cine)re
   for(const f of CERCA){const L=f();if(L)for(const q of [].concat(L))if(q)pon(q,q.x,q.z,q.r||2,q.y);}
   if(P.item==='cam'||P.item==='gim'||!0){const l=ES.luzCerca();if(l)pon({txt:l.on?'Apagar la luz':'Encender la luz',fn:()=>ES.tocaLuz(l),alt:ES.E.lleva?'Soltar':'Mover',fnF:ES.cargaLuz,p:.4},l.p.x,l.p.z,1.7);}
   for(const[a,c]of mios)pon({txt:'Subir: '+(VH[a.t]?.n||'vehículo'),fn:()=>sube(a,c),p:.9},c.g.position.x,c.g.position.z,c.f.L*.5+1.2,c.g.position.y+1);
-  if(!P.asi)for(const a of MU.asientos)pon({txt:'Sentarse',fn:()=>{P.asi={...a};P.tp?0:0;},p:1.7},a.x,a.z,1.3,a.y+.6);
+  if(!P.asi)for(const a of MU.asientos)a.oc||pon({txt:'Sentarse',fn:()=>{P.asi={...a};P.tp?0:0;},p:1.7},a.x,a.z,1.3,a.y+.6);
   return m;}
 function teclas(){if(pulso('Escape')||pulso('KeyP')){if(HUD.telAb())HUD.tel(false);else MOD.pausa();return;}
   if(ES.E.lleva&&(pulso('KeyF')||pulso('KeyE'))){ES.cargaLuz();return;}
