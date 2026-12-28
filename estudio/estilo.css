@@ -88,3 +88,4 @@ body.convent #guia,body.convent #dist{display:none!important}
 @media(max-width:820px){.edX{grid-template-columns:1fr}.vent.pc,.vent.ed{padding:12px;height:96vh;max-height:96vh}}@media(max-height:520px){.edX{grid-template-columns:minmax(0,1.2fr) minmax(220px,1fr)}.vent.ed,.vent.pc{height:97vh;max-height:97vh;padding:8px 12px;gap:7px}}
 
 .edI .edP{width:auto;max-width:100%;max-height:44vh;align-self:center}
+@media(max-height:520px){.vent:has(.crP)>small{display:none}.vent:has(.crP){gap:8px}}
