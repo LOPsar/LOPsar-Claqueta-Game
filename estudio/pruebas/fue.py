@@ -1,0 +1,5 @@
+js("mE.S.story=mE.S.storyI=mDA.N.fuego;mE.S.min=1200;0")
+e=js("(()=>{const e=mES.E.w(-4.7,4);return[e.x,e.z,e.y]})()");js("mP.teleporta(%f,%f,0,%f);0"%tuple(e));esp();sim(3)
+q=js("(()=>{const f=mMU.fuegos.map(a=>[a.x,a.z,a.y,Math.hypot(a.x-mP.P.x,a.z-mP.P.z)]).sort((a,b)=>a[3]-b[3])[0];return f})()");js("mP.teleporta(%f,%f,0,%f);mP.P.yaw=Math.PI/2*3;mP.P.pitch=-.25;0"%(q[0]-2.2,q[1],e[2]));sim(.5);foto('k0')
+print(js("(()=>{for(const f of mAC.CERCA){const L=f();for(const c of [].concat(L||[]))if(c&&/Apagar/.test(c.txt)){c.fn();return c.txt}}return null})()"))
+sim(.3);foto('k1');pg.wait_for_timeout(400);sim(.2);foto('k2');pg.wait_for_timeout(1500);sim(1);foto('k3')

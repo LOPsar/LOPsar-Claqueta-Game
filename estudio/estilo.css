@@ -50,6 +50,7 @@ body.sinhud #tac,body.convent #tac{display:none!important}.tactil #vit,.tactil #
 #tac button{touch-action:none}#tac .di{display:none;width:62px;height:44px;border-radius:8px}#tac button.on{background:rgba(239,231,216,.9);color:var(--car)}
 #tac.visor .di{display:block}#tac.visor .ag:not(.fijo),#tac.visor [data-k=Space]:not(.fijo),#tac.visor [data-k=KeyF]{display:none}#tac.carro [data-k=clic],#tac.carro [data-k=der],#tac.carro .ag:not(.fijo){display:none}#tac.carro [data-k=Space]{width:76px;height:76px}
 .tactil #visor .exp{bottom:calc(8% + 104px)}.tactil #prom{pointer-events:auto}.tactil #prom kbd{display:none}.tactil #prom{padding:10px 16px}
+.tactil #toma h3{font-size:15px;margin-bottom:3px}.tactil #toma ul{margin:4px 0 0;font-size:12px}.tactil #toma li{padding:1px 0 1px 18px}.tactil #toma li:before{top:6px}.tactil #toma>small{display:none}.tactil #toma>div{font-size:12.5px;line-height:1.3}
 .tactil #vit{display:block;left:calc(18px + env(safe-area-inset-left));bottom:88px;transform:scale(.8);transform-origin:0 100%}.tactil #tel.on{height:calc(100dvh - 16px)}.tactil #ini h1{font-size:min(17vh,72px)}
 #tac:not(.f):not(.carro) [data-k=KeyF]{display:none!important}#tac.nada [data-k=der]{display:none}
 @media(max-height:460px){#ini h1{font-size:46px!important}#ini .ops button{min-height:32px!important;padding-top:2px!important;padding-bottom:2px!important}}

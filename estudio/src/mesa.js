@@ -2,7 +2,7 @@
 import {THREE,MOVIL,clamp,lerp,rnd,ri,pick,ev,h,$,$$,opc,V3} from './base.js';
 import {S,guarda} from './estado.js';
 import {rend,pinta,IM} from './cielo.js';
-import {ventana,cierra,bt,aviso,pila} from './ui.js';
+import {ventana,cierra,bt,aviso,pila,traduce} from './ui.js';
 import {tr} from './idioma.js';
 import {SON,mus} from './audio.js';
 import {plantilla,personaYa} from './gente.js';
@@ -43,8 +43,8 @@ export function pone(n){S.cash-=n;const a=nivelC();S.cas.pts=(S.cas.pts||0)+n;ev
 export function cobraC(g,puesto){S.cash+=g;const n=g-puesto;S.cas.net=(S.cas.net||0)+n;S.cas.mej=Math.max(S.cas.mej||0,n);if(g)ev.emit('dinero',g);marca();guarda();return n;}
 function marca(){if(!X)return;X.din.textContent=$$(S.cash);const n=S.cas.net||0;X.net.textContent=tr('En el casino')+': '+(n<0?'−':'+')+$$(Math.abs(n));X.club.textContent=tr('Club')+' '+tr(CLUB[nivelC()][0]);}
 export function dice(t,cl=''){X.msg.textContent=t?tr(t):'';X.msg.className='mMs '+cl;if(t){X.msg.classList.remove('sal');void X.msg.offsetWidth;X.msg.classList.add('sal');}}
-export function botones(...b){X.bot.innerHTML='';X.bot.append(...b);}
-export function extra(...b){X.ext.innerHTML='';X.ext.append(...b);}
+export function botones(...b){X.bot.innerHTML='';X.bot.append(...b);traduce(X.bot);}
+export function extra(...b){X.ext.innerHTML='';X.ext.append(...b);traduce(X.ext);}
 export const suelto=v2=>{X.sal.style.display=v2?'':'none';};
 const COL={10:['#2f6fa8','#f1ead9'],50:['#b8261c','#f1ead9'],100:['#1b1917','#d9b25e'],500:['#5b3680','#f1ead9'],1000:['#c0932f','#1b1917'],5000:['#1f6b45','#f1ead9']},VAL=[5000,1000,500,100,50,10];
 export function apuesta(mn,cambia){let n=clamp(X.ult||mn,0,Math.min(tope(),Math.floor(S.cash)));n=Math.floor(n/10)*10;const max=()=>Math.min(tope(),Math.floor(S.cash/10)*10),t=h('b'),po=()=>{n=clamp(n,0,Math.max(0,max()));t.textContent=$$(n);X.ult=n||X.ult;cambia&&cambia(n);};
