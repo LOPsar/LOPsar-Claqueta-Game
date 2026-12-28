@@ -3,9 +3,9 @@ import {ev,clamp,$$,opc} from './base.js';
 import {esHombre,YO} from './gente.js';
 import {NOM} from './idioma.js';
 import {RECETAS} from './creador.js';
-import {LVX,GEAR,STAFF,ACHS} from './datos.js';
+import {LVX,GEAR,STAFF,ACHS,N} from './datos.js';
 export const LL='claqueta2',ABRE=480,CIERRA=1140;
-export const nueva=()=>({v:2,dia:1,min:500,cash:300,xp:0,rep:0,ganado:0,gear:{camara:0,lentes:0,luces:1,audio:0,gimbal:0,dron:0,pc:0,fondos:0,decor:0},fondo:0,staff:{recep:0,asist:0,editor:0},ads:0,abierto:false,
+export const nueva=()=>({v:2,sv:2,dia:1,min:500,cash:300,xp:0,rep:0,ganado:0,gear:{camara:0,lentes:0,luces:1,audio:0,gimbal:0,dron:0,pc:0,fondos:0,decor:0},fondo:0,staff:{recep:0,asist:0,editor:0},ads:0,abierto:false,
  hot:['cam',null,null,null,null,null,null,null,null],sel:0,trk:null,cas:{net:0,met:{}},arm:{pis:0,rev:0,ammo:0},vida:100,fat:0,beb:0,ley:0,
  edits:[],leads:[],jobs:[],citas:[],nid:1,stats:{served:0,lost:0,jobs:0,five:0,best:0,gigs:0,side:0},ach:{},hoy:{in:0,out:0,n:0},story:0,storyI:-1,br:{},fl:{},gig:null,sq:{act:null,hechas:{}},hired:[],shAsg:{},edAsg:{},msgs:[],
  videos:[],cont:null,red:0,autos:[{t:'van',col:0xe9e6df,x:62,z:3.9,r:-Math.PI/2}],pos:null,fotos:[],look:{id:'yo',r:null,esc:1,n:'Rafa Solano'},cs:{f:2.8,iso:400,nd:0,sh:125,fps:24,wb:5600,foc:35,auto:true,af:true},cinev:{},est:{luz:[1,0,0,0]},dias:0,tono:0});
@@ -25,7 +25,7 @@ export function mensaje(de,txt,o={}){S.msgs.unshift({id:S.nid++,de,txt,t:AM(),le
 // ---------- guardar y cargar (navegador, y Hub si hay sesión)
 export function guarda(){try{localStorage.setItem(LL,JSON.stringify({...S,at:Date.now()}));}catch(e){try{const s={...S,fotos:S.fotos.slice(-6),at:Date.now()};localStorage.setItem(LL,JSON.stringify(s));}catch(e2){}}ev.emit('guardado');}
 const HOMB=i=>esHombre(i);
-export function sana(d){if(!d||d.v!==2)return null;const f=nueva(),s=Object.assign(f,d);const b=nueva();for(const k of['gear','staff','stats','hoy','cas','arm','cs','look','est','sq'])s[k]=Object.assign(b[k],d[k]||{});if(!Array.isArray(s.hot)||s.hot.length!==9)s.hot=b.hot;if(!s.autos||!s.autos.length)s.autos=b.autos;s.abierto=false;if(s.look.id!=='yo'){const k=RECETAS[s.look.id]?s.look.id:HOMB(s.look.id)?'mateo':'sara';s.look={id:'yo',r:JSON.parse(JSON.stringify(RECETAS[k])),n:s.look.n,esc:1};}return s;}
+export function sana(d){if(!d||d.v!==2)return null;const f=nueva(),s=Object.assign(f,d);const b=nueva();for(const k of['gear','staff','stats','hoy','cas','arm','cs','look','est','sq'])s[k]=Object.assign(b[k],d[k]||{});if(!Array.isArray(s.hot)||s.hot.length!==9)s.hot=b.hot;if(!s.autos||!s.autos.length)s.autos=b.autos;s.abierto=false;if(!d.sv){const V=['herencia','camara','primer','lola','oferta','segundo','callejon','cinco','chepe','cara','pelicula'];s.story=d.story>=11?N.fin:N[V[d.story||0]]||0;s.storyI=-1;s.sv=2;if(d.story>=11)s.storyI=s.story;}if(s.look.id!=='yo'){const k=RECETAS[s.look.id]?s.look.id:HOMB(s.look.id)?'mateo':'sara';s.look={id:'yo',r:JSON.parse(JSON.stringify(RECETAS[k])),n:s.look.n,esc:1};}return s;}
 export function lee(){try{return sana(JSON.parse(localStorage.getItem(LL)));}catch(e){return null;}}
 export function borra(){localStorage.removeItem(LL);}
 export const hora=m=>{m=((m??S.min)%1440+1440)%1440;const h=m/60|0;return(h%12||12)+':'+String(m%60|0).padStart(2,'0')+(h<12?' a. m.':' p. m.');};

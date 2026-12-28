@@ -44,7 +44,7 @@ def compra(k,res=0):
     est('compró %s %d por $%d'%(k,l+1,c));return True
 def sube():
     for k in['camara','audio','lentes','gimbal','dron','pc','luces']:
-        compra(k,150 if js("mE.S.story")!=5 else 99999)
+        compra(k,150 if js("mDA.CH[mE.S.story]&&mDA.CH[mE.S.story].id")!="segundo" else 99999)
 def rodaje(j):
     q=js("(()=>{const j=mE.S.jobs.find(j=>j.id===%d);const L=mMU.LUG_ID[j.loc];return[L.mk[0],L.mk[1],L.n,L.tipo,L.x,L.z]})()"%j)
     viaja(q[0],q[1]);js("window.__r=mTR.rueda(mE.S.jobs.find(j=>j.id===%d));0"%j)
