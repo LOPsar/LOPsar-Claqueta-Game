@@ -28,6 +28,7 @@ import {tr,cargaIdioma} from './idioma.js';
 import {captura,suelta,limpiaPulsos,M,tac} from './entrada.js';
 import {frase} from './datos.js';
 import {CERCA} from './acciones.js';
+import {tickGuia} from './guia.js';
 let J;const HUBU='https://lopsar.github.io/LOPsar-Hub/';
 export function inicia(j){J=j;AU.inicia();CIN.iniciaCine(J);iniciaHub();NE.rotulos();MP.D.cam=cam;
   MP.D.marcas=()=>{const o=[];S.jobs.forEach(q=>{if(q.stage==='shoot'){const L=LUG_ID[q.loc];o.push({x:L.mk[0],z:L.mk[1]});}});const hd=HI.destinoHist();if(hd)o.push({...hd,c:'#efe7d8',l:''});if(MP.D.dest)o.push({x:MP.D.dest.x,z:MP.D.dest.z,g:8});return o.concat(SE.marcasSec());};
@@ -40,7 +41,7 @@ export function inicia(j){J=j;AU.inicia();CIN.iniciaCine(J);iniciaHub();NE.rotul
 // ---------- destino y ruta
 function calcD(){const t=S.trk;MP.D.dest=SE.destinoSec()||TR.destino()||(S.gig||S.sq.act?null:HI.destinoHist())||null;MP.D.ruta=MP.D.dest?MP.ruta(P,MP.D.dest):[];}
 let tD=0;function tickDest(dt){tD-=dt;if(tD<0){tD=1;const a=MP.D.dest;calcD();const d=MP.D.dest;if(d&&S.trk&&S.trk.manual&&Math.hypot(d.x-P.x,d.z-P.z)<9){S.trk=null;aviso('Llegaste.');calcD();}}const d=MP.D.dest;if(!d||J.cine||!J.jugando||P.dentro||CAM.visor){ponHaz(null);return;}const q=Math.hypot(d.x-P.x,d.z-P.z);ponHaz(q>11?{x:d.x,y:suelo(d.x,d.z,900)>20?0:suelo(d.x,d.z,P.y+20),z:d.z}:null);}
-export function tick(dt,a){MP.tickRuta(dt);TR.tickTrabajos(dt,a);SE.tickSec(dt);AN.tickAnimales(dt,cam);NE.tickBasket(a?dt:0);NE.tickEnemigos(a?dt:0);HI.tickHistoria(dt,a&&!J.cine&&!telAb());AU.tickAudio(dt);tickDest(dt);}
+export function tick(dt,a){MP.tickRuta(dt);TR.tickTrabajos(dt,a);SE.tickSec(dt);AN.tickAnimales(dt,cam);NE.tickBasket(a?dt:0);NE.tickEnemigos(a?dt:0);HI.tickHistoria(dt,a&&!J.cine&&!telAb());AU.tickAudio(dt);tickDest(dt);tickGuia(J,dt);}
 export const cine=dt=>CIN.tickCine(dt),toma=q=>TR.tomaClic(q)||false,mapa=()=>MP.grande(),viaje=()=>MP.grande(1);
 async function viaja(s,c){gasta(c);await corte(async()=>{const d=Math.hypot(s.x-P.x,s.z-P.z);S.min+=Math.min(90,d/9);const y=suelo(s.x,s.z,900);if(P.carro){const l=s.l,q=l?l.park:[s.x,s.z];P.carro.x=q[0];P.carro.z=q[1];P.carro.y=suelo(q[0],q[1],900)<30?suelo(q[0],q[1],30):0;P.carro.v=0;P.x=q[0];P.z=q[1];}else teleporta(s.x,s.z,s.l?s.l.rot+0:undefined);P.fijaVista=true;for(let k=0;k<260&&!MU.listas(P.x,P.z,55);k++){MU.vive(P.x,P.z,opc.cal,30);await new Promise(r=>setTimeout(r,0));}if(!P.carro)teleporta(s.x,s.z,s.l?s.l.rot:undefined);P.fijaVista=false;vacia();llenaYa(cam);});aviso(tr('Llegaste a')+' '+tr(s.n));}
 // ---------- foto por gusto

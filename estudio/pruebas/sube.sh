@@ -1,0 +1,1 @@
+cd /home/claude/lopsar-claqueta-game && python3 /home/claude/t/offline.py && mkdir -p estudio/pruebas && cp /home/claude/t/*.py /home/claude/t/*.sh estudio/pruebas/ 2>/dev/null; git add -A && git commit -qm "$1" && git push -q origin main 2>&1 | tail -2; git status -sb | head -1

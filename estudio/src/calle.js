@@ -3,7 +3,7 @@ import {THREE,MOVIL,rnd,ri,pick,clamp,lerp,angD,ev,opc,V3,azar} from './base.js'
 import * as MU from './mundo.js';
 import {X0,Z0,PX,PZ,NX,NZ,calleV,calleH,semaforo,suelo,alt,distDe,letra,estacionados,puestos,asientos,CUADRAS} from './mundo.js';
 import {Carro,FICHAS} from './carros.js';
-import {personaYa,plantilla,Persona,pisa,esHombre,CLIPS} from './gente.js';
+import {enMoto,personaYa,plantilla,Persona,pisa,esHombre,CLIPS} from './gente.js';
 import {C} from './cielo.js';
 export const autos=[],peat=[],fijos=new Map(),parq=new Map();export let jug={x:0,z:0,y:0,r:.35,v:0,carro:null,arma:false};export const ponJug=j=>jug=j;
 const DIR=[[1,0],[0,1],[-1,0],[0,-1]];const nodo=(i,j)=>({x:X0+i*PX,z:Z0+j*PZ});
@@ -14,7 +14,7 @@ export function verde(i,j,eje){const t=(reloj.t+((i*7+j*11)%5)*2.2)%CIC;return e
 const CAR=1.5,FR=8.2;
 const TIP=['sedan','hatch','suv','sedan','hatch','pickup','clasico','van','camion','bus','sedan','moto'],COL=[0xd8d8d4,0x23292e,0x8a1c1c,0x2f4a63,0xb8b4a8,0x3e5a48,0x8a8f94,0xe8e4d8,0x5a3a2a,0xc9a24a,0x1c2f4a,0xf0f0ec];
 export class Auto{constructor(i,j,d,s){this.i=i;this.j=j;this.d=d;this.s=s;const t=this.t=pick(TIP);this.taxi=t==='sedan'&&Math.random()<.35;this.c=new Carro(t,this.taxi?0xb5161a:t==='bus'?pick([0x2d5f8a,0xc8a028,0xe8e4d8]):pick(COL));this.f=FICHAS[t];this.largo=this.f.L;this.v=6;this.vm=rnd(7.5,10.5)*(t==='bus'||t==='camion'?.8:1);this.esp=0;this.g=this.c.g;MU.escena.add(this.g);this.cur=null;this.elige();this.h=Math.atan2(DIR[d][0],DIR[d][1]);this.pos();
-    if(t!=='bus'&&t!=='camion'){const p=personaYa(pick(MU.VARIOS||['mateo']),{});if(p){p.pon('maneja',{fade:0});p.g.position.set(this.f.asi[0],this.f.asi[1]-p.t.cad*.62-.32,this.f.asi[2]-.02);p.g.scale.setScalar(.94);p.L2.castShadow=p.L1.castShadow=false;this.g.add(p.g);this.con=p;p.tick(.01);p.L1.visible=false;p.L2.visible=true;}}}
+    if(t!=='bus'&&t!=='camion'){const p=personaYa(pick(MU.VARIOS||['mateo']),{});if(p){p.pon('maneja',{fade:0});p.g.position.set(this.f.asi[0],this.f.asi[1]-p.t.cad*.62-.32,this.f.asi[2]-.02);p.g.scale.setScalar(.94);p.L2.castShadow=p.L1.castShadow=false;this.g.add(p.g);if(t==='moto'){const g=this.g;p.g.position.y+=.2;p.g.position.z-=.2;p.post=q=>enMoto(q,g);}this.con=p;p.tick(.01);p.L1.visible=false;p.L2.visible=true;}}}
   elige(){const[a,b]=this.fin(),op=[0,1,3].map(q=>(this.d+q)%4).filter(q=>hay(a,b,q));this.nd=op.length?(op.includes(this.d)&&Math.random()<.6?this.d:pick(op)):(this.d+2)%4;}
   fin(){const D=DIR[this.d];return[this.i+D[0],this.j+D[1]];}
   get L(){return(this.d%2?PZ:PX)-FR*2;}
@@ -67,7 +67,7 @@ function nuevoPeat(cam){const ids=MU.VARIOS.filter(q=>q);if(!ids.length)return;f
     const cu={};peat.forEach(o=>cu[o.p.id]=(cu[o.p.id]||0)+1);const id=ids.slice().sort((a,b)=>(cu[a]||0)-(cu[b]||0)+rnd(-.5,.5))[0];let o=null;const li=libres.findIndex(o=>o.p.id===id);if(li>=0)o=libres.splice(li,1)[0];else{const p=personaYa(id,{esc:rnd(.97,1.04)});if(!p)return;o=new Peat(p);}
     const R=['#ffffff','#ffffff','#e8d8c8','#c8d4e0','#d8c8d0','#d0dcc8','#b8b8c0','#f0d8b0'];o.p.mat.userData.u.uRopa.value.set(pick(R));o.p.opc.ropa=null;o.g.visible=true;MU.escena.add(o.g);o.arranca(i,j,k,s,u);peat.push(o);return;}}
 export const actores=new Set();   // personas manejadas por otros módulos (clientes, sujetos de rodaje…)
-const FIJ={bar:['valeria','quieto2'],barC:['nia','quieto2'],croupier1:['mei','parado'],croupier2:['jorge','parado'],tito:['tito','sentadoH'],lucia:['lucia','sentado'],flaco:['flaco','brazos'],chepe:['chepe','parado2'],cineq:['kenji','parado'],autos:['samuel','parado2'],comida:['rosa','parado'],tienda:['carmen','parado'],clinica:['amira','parado'],gym:['andres','brazos'],salon:[['luis','camila','diego','rosa'],'parado2'],suc:[['sara','diego','camila','jorge'],'parado2'],rival:['kevin','parado3'],recep:['sara','parado'],ed0:['diego','escribe'],ed1:['nia','escribe'],ed2:['kevin','escribe']};
+const FIJ={bar:['valeria','quieto2'],barC:['nia','quieto2'],croupier1:['mei','parado'],croupier2:['jorge','parado'],tito:['tito','sentadoH'],lucia:['lucia','sentado'],flaco:['flaco','brazos'],chepe:['chepe','parado2'],cineq:['kenji','parado'],autos:['samuel','parado2'],comida:['rosa','parado'],tienda:['carmen','parado'],clinica:['camila','parado'],gym:['andres','brazos'],salon:[['luis','camila','diego','rosa'],'parado2'],suc:[['sara','diego','camila','jorge'],'parado2'],rival:['kevin','parado3'],recep:['sara','parado'],ed0:['diego','escribe'],ed1:['nia','escribe'],ed2:['kevin','escribe']};
 export const ocultaPuesto={};      // t -> función que dice si se muestra
 function sincFijos(){for(const a of puestos){const d=Math.hypot(a.x-jug.x,a.z-jug.z);const f=FIJ[a.t];if(!f)continue;const ve=d<46&&(!ocultaPuesto[a.t]||ocultaPuesto[a.t]());let o=fijos.get(a);if(ve&&!o){const id=Array.isArray(f[0])?f[0][Math.abs(Math.round(a.x+a.z))%f[0].length]:f[0];const p=personaYa(id,{});if(!p){plantilla(id);continue;}p.g.position.set(a.x,a.y,a.z);p.g.rotation.y=a.r;p.pon(f[1],{fade:0});if(/sentado|escribe/.test(f[1]))p.g.position.y-=.02;MU.escena.add(p.g);o={p,a,t:a.t,id};fijos.set(a,o);ev.emit('fijo',o);}else if(!ve&&o){o.p.quita();fijos.delete(a);}}for(const[a,o]of fijos)if(!puestos.has(a)){o.p.quita();fijos.delete(a);}}
 // ---------- semáforos visibles

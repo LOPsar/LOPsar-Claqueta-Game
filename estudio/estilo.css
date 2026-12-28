@@ -53,3 +53,14 @@ body.sinhud #tac,body.convent #tac{display:none!important}.tactil #vit,.tactil #
 .tactil #vit{display:block;left:calc(18px + env(safe-area-inset-left));bottom:88px;transform:scale(.8);transform-origin:0 100%}.tactil #tel.on{height:calc(100dvh - 16px)}.tactil #ini h1{font-size:min(17vh,72px)}
 #tac:not(.f):not(.carro) [data-k=KeyF]{display:none!important}#tac.nada [data-k=der]{display:none}
 @media(max-height:460px){#ini h1{font-size:46px!important}#ini .ops button{min-height:32px!important;padding-top:2px!important;padding-bottom:2px!important}}
+
+/* guía: marco del sujeto, flechas y distancia */
+#rel .est{display:none;margin-top:4px;font-size:13px;color:var(--ok);opacity:1}
+#guia{position:absolute;inset:0;pointer-events:none;text-shadow:none}#guia>div{position:absolute;left:0;top:0;display:none}
+#guia .mc i{position:absolute;width:14px;height:14px;border:solid #ffc83a;border-width:3px 0 0 3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}#guia .mc i:nth-child(1){left:0;top:0}#guia .mc i:nth-child(2){right:0;top:0;rotate:90deg}#guia .mc i:nth-child(3){right:0;bottom:0;rotate:180deg}#guia .mc i:nth-child(4){left:0;bottom:0;rotate:270deg}
+#guia .et{background:rgba(22,20,19,.84);border-radius:7px;padding:5px 11px;font-size:13.5px;font-weight:600;white-space:nowrap}
+#guia .fl{width:0;height:0;margin:-9px 0 0 -8px;border:9px solid transparent;border-left:15px solid #ffc83a;border-right:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}#guia .fl.r{border-left-color:#ff5a48}
+#dist{position:absolute;right:108px;transform:translateX(50%);top:182px;padding:5px 11px;border-radius:13px;background:#161413;color:#f3ead8;white-space:nowrap;font:700 15px/1 var(--san);display:none;pointer-events:none;text-shadow:none}#zona{margin-top:16px}
+@media(max-width:820px){#dist{right:70px;top:122px;font-size:13px}}.tactil #dist{right:calc(66px + env(safe-area-inset-right));top:116px;font-size:13px}
+body.convent #guia,body.convent #dist{display:none!important}
+#hud:has(#rel .est[style*="block"]) #obj{top:150px}@media(max-width:820px){#hud:has(#rel .est[style*="block"]) #obj{top:118px!important}}

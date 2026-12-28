@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/GLTFLoader.js';
 const R=new URL('../rec/',import.meta.url).href,LD=new GLTFLoader();
 export const HUE=['root','spine','chest','neck','head','shL','elL','wrL','hipL','knL','anL','shR','elR','wrR','hipR','knR','anR'];
 const ARR=new Set([1,2,3,4,5,6,7,11,12,13]);           // huesos de la mitad de arriba
-export const TODOS=['aurelio','lola','vega','chepe','flaco','tito','lucia','andres','valeria','kevin','rosa','diego','camila','amira','jorge','novia','sara','mateo','nia','samuel','mei','kenji','carmen','luis'];
+export const TODOS=['aurelio','lola','vega','chepe','flaco','tito','lucia','andres','valeria','kevin','rosa','diego','camila','jorge','novia','sara','mateo','nia','samuel','mei','kenji','carmen','luis'];
 export const HOMBRES=['aurelio','vega','chepe','flaco','tito','andres','kevin','diego','jorge','mateo','samuel','kenji','luis'];
 export const esHombre=id=>HOMBRES.includes(id);
 export let CLIPS={};let AB=null;const T={};              // plantillas
@@ -48,7 +48,7 @@ function piel(m){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace
   reflectedLight.indirectDiffuse*=vec3(1.07,.985,.95); float fz=pow(1.-saturate(dot(normalize(vViewPosition),normal)),3.); reflectedLight.directDiffuse+=reflectedLight.directDiffuse*vec3(.16,.05,.03)*fz;`);};m.customProgramCacheKey=()=>'piel';}
 const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),v1=new THREE.Vector3(),v2=new THREE.Vector3(),m4=new THREE.Matrix4(),eu=new THREE.Euler();
 function muestra(nom,t,out,loop){const c=CLIPS[nom];if(!c)return 0;const[o,F,D]=c;let f=loop?((t%D+D)%D)/D*(F-1):Math.min(t/D,1)*(F-1);const i=Math.min(F-2,f|0),k=f-i,a=o+i*71,b=a+71;for(let j=0;j<71;j++)out[j]=(AB[a+j]*(1-k)+AB[b+j]*k)/32767;return D;}
-const buf=new Float32Array(71),frs=new THREE.Frustum(),esf=new THREE.Sphere();
+const buf=new Float32Array(71),rel=new Float32Array(71),frs=new THREE.Frustum(),esf=new THREE.Sphere();
 let N=0;
 export class Persona{
   constructor(t,id,o={}){this.id=id;this.t=t;this.n=N++;const g=this.g=new THREE.Group();g.name='persona_'+id;this.b=t.hue.map((b,i)=>{const q=new THREE.Bone();q.name=HUE[i];q.position.copy(t.pos[i]);return q;});
@@ -75,7 +75,7 @@ export class Persona{
   tick(dt,cam){
     const g=this.g;if(cam){esf.center.copy(g.position);esf.center.y+=.9;esf.radius=1.4;const d=cam.position.distanceTo(esf.center);this.dc=d;const ve=cam.fr?cam.fr.intersectsSphere(esf):true;g.visible=(ve||d<6)&&d<(this.lejos||140);
       this.nivel(d,cam);this.acu+=dt;const cad=!g.visible?.25:d>60?.12:d>28?.05:0;if(this.acu<cad){return;}dt=this.acu;this.acu=0;}
-    this.tc+=dt*this.vel;const D=muestra(this.cl,this.tc,this.pose,this.loop);
+    this.tc+=dt*this.vel;const D=muestra(this.cl,this.tc,this.pose,this.loop);if(this.cl==='camina'||this.cl==='camina3'||this.cl==='trota')this.brazos();
     if(this.fd>0){this.fd-=dt;let k=Math.max(0,this.fd/this.ft);k=k*k*(3-2*k);const a=this.pose,b=this.pre;for(let i=0;i<68;i+=4){const s=(a[i]*b[i]+a[i+1]*b[i+1]+a[i+2]*b[i+2]+a[i+3]*b[i+3])<0?-1:1;for(let j=0;j<4;j++)a[i+j]=a[i+j]*(1-k)+b[i+j]*k*s;}for(let i=68;i<71;i++)a[i]=a[i]*(1-k)+b[i]*k;}
     if(!this.loop&&this.tc>=D&&this.fin){const f=this.fin;this.fin=null;f(this);}
     const u=this.up;if(u){u.t+=dt*u.vel;const Du=muestra(u.cl,u.t,buf,u.loop);if(!u.loop&&u.t>Du-.25&&!u.sale){u.sale=.25;u.fin&&u.fin(this);}if(u.sale!=null&&u.sale!==undefined&&u.sale>0||u.sale===0){u.sale-=dt;u.w=Math.max(0,Math.min(u.w,u.sale/.25));if(u.sale<=0)this.up=null;}else u.w=Math.min(1,u.w+dt*4.5);
@@ -87,14 +87,18 @@ export class Persona{
     if(Math.abs(this.ly)+Math.abs(this.lp)>.01){this.giraMundo(3,this.ly*.35,this.lp*.3);this.giraMundo(4,this.ly*.6,this.lp*.65);}
     if(this.post)this.post(this,dt);
     // cara
-    if(this.hi&&this.hi[0].visible){const e=this.ges;this.prx-=dt;if(this.prx<0)this.prx=2.2+Math.random()*3.6;e.parpadeo=this.prx<.16?Math.sin(this.prx/.16*Math.PI):0;if(performance.now()-(this.gPu||0)>200)this.gt.puL=this.gt.puR=.22;for(const n of['sonrisa','sorpresa','enojo','puL','puR'])e[n]+=(this.gt[n]-e[n])*Math.min(1,dt*6);
+    if(this.hi&&this.hi[0].visible){const e=this.ges;this.prx-=dt;if(this.prx<0)this.prx=2.2+Math.random()*3.6;e.parpadeo=this.prx<.16?Math.sin(this.prx/.16*Math.PI):0;if(performance.now()-(this.gPu||0)>200)this.gt.puL=this.gt.puR=.36;for(const n of['sonrisa','sorpresa','enojo','puL','puR'])e[n]+=(this.gt[n]-e[n])*Math.min(1,dt*6);
       let b=0,o=0;if(this.hab>0){this.hab-=dt;const t=performance.now()/1000+this.n;b=Math.max(0,.3+.4*Math.sin(t*17)*Math.sin(t*6.1)+.25*Math.sin(t*11.3));o=Math.max(0,Math.sin(t*7.7+1))*.35;}e.boca+=(b-e.boca)*Math.min(1,dt*18);e.o+=(o-e.o)*Math.min(1,dt*14);
       for(const m of this.hi)if(m.morphTargetDictionary)for(const n in e){const i=m.morphTargetDictionary[n];if(i!==undefined)m.morphTargetInfluences[i]=e[n];}}
     else if(this.hab>0)this.hab-=dt;
   }
+  // al caminar, los brazos cuelgan sueltos y se mueven poco; al trotar se doblan más
+  brazos(){muestra('parado',this.tc*.4,rel,true);const a=this.pose,tr=this.cl==='trota';for(const[i,k]of tr?[[1,.35],[2,.35],[5,.25],[7,.8],[11,.25],[13,.8]]:[[1,.55],[2,.55],[5,.58],[6,.72],[7,1],[11,.58],[12,.72],[13,1]]){const q=i*4,s=(a[q]*rel[q]+a[q+1]*rel[q+1]+a[q+2]*rel[q+2]+a[q+3]*rel[q+3])<0?-1:1;let n=0;for(let j=0;j<4;j++){a[q+j]=a[q+j]*(1-k)+rel[q+j]*k*s;n+=a[q+j]*a[q+j];}n=Math.sqrt(n)||1;for(let j=0;j<4;j++)a[q+j]/=n;}}
   giraMundo(i,y,x){const b=this.b[i];eu.set(x,y,0,'YXZ');qa.setFromEuler(eu);qb.identity();for(let p=b.parent;p&&p!==this.g;p=p.parent)qb.premultiply(p.quaternion);b.quaternion.premultiply(qa.premultiply(qb.clone().invert()).multiply(qb));}
   // lleva la mano (izq/der) a un punto del mundo, doblando el codo
-  mano(l,pt,peso=1,codo=null,palma=.075){this.gt['pu'+l]=1;this.gPu=performance.now();const s=this.h['sh'+l],e=this.h['el'+l],w=this.h['wr'+l];this.g.updateWorldMatrix(true,false);s.updateWorldMatrix(true,false);const S=s.getWorldPosition(new THREE.Vector3()),L1=e.position.length()*this.esc,L2=w.position.length()*this.esc,to=v2.copy(pt).sub(S);let d=Math.min(Math.max(.12,to.length()-palma*this.esc),(L1+L2)*.995);to.normalize();
+  mano(l,pt,peso=1,codo=null,palma=.075){this.gt['pu'+l]=1;this.gPu=performance.now();this.miembro(this.h['sh'+l],this.h['el'+l],this.h['wr'+l],l,pt,peso,codo,palma);}
+  pie(l,pt,rod){this.miembro(this.h['hip'+l],this.h['kn'+l],this.h['an'+l],l,pt,1,rod,0);}
+  miembro(s,e,w,l,pt,peso,codo,palma){this.g.updateWorldMatrix(true,false);s.updateWorldMatrix(true,false);const S=s.getWorldPosition(new THREE.Vector3()),L1=e.position.length()*this.esc,L2=w.position.length()*this.esc,to=v2.copy(pt).sub(S);let d=Math.min(Math.max(.12,to.length()-palma*this.esc),(L1+L2)*.995);to.normalize();
     const lado=l==='L'?1:-1,q=this.g.getWorldQuaternion(new THREE.Quaternion());const pole=(codo||new THREE.Vector3(.45*lado,-1,-.25)).clone().applyQuaternion(q);pole.addScaledVector(to,-pole.dot(to)).normalize();const a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d)))),E=S.clone().addScaledVector(to,Math.cos(a)*L1).addScaledVector(pole,Math.sin(a)*L1),W=S.clone().addScaledVector(to,d);
     const apunta=(b,hijo,desde,hasta)=>{b.parent.updateWorldMatrix(true,false);const qp=b.parent.getWorldQuaternion(new THREE.Quaternion()),dir=hasta.clone().sub(desde).normalize().applyQuaternion(qp.invert()),act=hijo.position.clone().normalize().applyQuaternion(b.quaternion),r=new THREE.Quaternion().setFromUnitVectors(act,dir);const nq=r.multiply(b.quaternion);b.quaternion.slerp(nq,peso);b.updateWorldMatrix(false,false);};
     apunta(s,e,S,E);s.updateWorldMatrix(false,true);apunta(e,w,e.getWorldPosition(new THREE.Vector3()),W);}
@@ -105,6 +109,8 @@ export class Persona{
 }
 Persona.cal=1;
 export async function persona(id,o){return new Persona(await plantilla(id),id,o);}
+// montado en moto: tronco adelante, manos en el manubrio y pies en los estribos. g = la moto
+export function enMoto(p,g){p.giraMundo(1,0,.42);p.giraMundo(4,0,-.3);g.updateWorldMatrix(true,true);const fw=new THREE.Vector3().setFromMatrixColumn(g.matrixWorld,2).normalize(),ab=new THREE.Vector3().setFromMatrixColumn(g.matrixWorld,1).normalize().negate();for(const[l,s]of[['L',1],['R',-1]]){const q=new THREE.Vector3(.33*s,1.06,.32).applyMatrix4(g.matrixWorld);p.mano(l,q.addScaledVector(fw,-.085).addScaledVector(ab,-.03),1,new THREE.Vector3(.8*s,-.7,-.2),0);p.palma(l,fw.clone().addScaledVector(ab,.25),ab);p.pie(l,new THREE.Vector3(.19*s,.40,-.2).applyMatrix4(g.matrixWorld),new THREE.Vector3(.35*s,.2,1));}}
 export const personaYa=(id,o)=>T[id]&&T[id].ok?new Persona(T[id],id,o):null;
 // velocidad real (m/s) a la que un ciclo pisa sin resbalar
 export const pisa=(cl,per)=>(CLIPS[cl]?.[3]||1)*per.t.cad*per.esc;

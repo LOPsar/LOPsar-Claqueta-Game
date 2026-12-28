@@ -19,7 +19,7 @@ export function logros(){for(const[id,n,d,ok,p]of ACHS)if(!S.ach[id]&&ok({stats:
 export function mensaje(de,txt,o={}){S.msgs.unshift({id:S.nid++,de,txt,t:AM(),leido:false,...o});if(S.msgs.length>60)S.msgs.length=60;ev.emit('mensaje',S.msgs[0]);}
 // ---------- guardar y cargar (navegador, y Hub si hay sesión)
 export function guarda(){try{localStorage.setItem(LL,JSON.stringify({...S,at:Date.now()}));}catch(e){try{const s={...S,fotos:S.fotos.slice(-6),at:Date.now()};localStorage.setItem(LL,JSON.stringify(s));}catch(e2){}}ev.emit('guardado');}
-export function sana(d){if(!d||d.v!==2)return null;const f=nueva(),s=Object.assign(f,d);const b=nueva();for(const k of['gear','staff','stats','hoy','cas','arm','cs','look','est','sq'])s[k]=Object.assign(b[k],d[k]||{});if(!Array.isArray(s.hot)||s.hot.length!==9)s.hot=b.hot;if(!s.autos||!s.autos.length)s.autos=b.autos;s.abierto=false;return s;}
+export function sana(d){if(!d||d.v!==2)return null;const f=nueva(),s=Object.assign(f,d);const b=nueva();for(const k of['gear','staff','stats','hoy','cas','arm','cs','look','est','sq'])s[k]=Object.assign(b[k],d[k]||{});if(!Array.isArray(s.hot)||s.hot.length!==9)s.hot=b.hot;if(!s.autos||!s.autos.length)s.autos=b.autos;s.abierto=false;if(s.look&&s.look.id==='amira')s.look.id='sara';return s;}
 export function lee(){try{return sana(JSON.parse(localStorage.getItem(LL)));}catch(e){return null;}}
 export function borra(){localStorage.removeItem(LL);}
 export const hora=m=>{m=((m??S.min)%1440+1440)%1440;const h=m/60|0;return(h%12||12)+':'+String(m%60|0).padStart(2,'0')+(h<12?' a. m.':' p. m.');};

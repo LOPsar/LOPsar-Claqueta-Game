@@ -3,20 +3,22 @@ import {opc,ev,clamp,$} from './base.js';
 export const T={};export const M={dx:0,dy:0,izq:false,der:false,rueda:0,preso:false,x:.5,y:.5};export const tac={on:false,x:0,y:0,ap:false};
 export let libreMouse=false;let tL=0,cv,puede=()=>true;export const zona=f=>puede=f;
 const pul=new Set();export const pulso=k=>{const r=pul.has(k);pul.delete(k);return r;};export const limpiaPulsos=()=>pul.clear();export const pulsa=k=>pul.add(k);
+// algunos navegadores meten de vez en cuando un salto enorme que la mano no hizo: se descarta
+let md=6,ms=0;function mv(x,y){const d=Math.hypot(x,y);if(d>70&&d>md*7&&ms<2){ms++;return;}ms=0;md=Math.max(3,md*.86+d*.14);M.dx+=clamp(x,-260,260);M.dy+=clamp(y,-260,260);}
 let tC=-1e9;export function iniciaEntrada(canvas){cv=canvas;
   addEventListener('keydown',e=>{const en=e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if(en)return;if(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F1'].includes(e.code)||e.ctrlKey&&e.code==='KeyS')e.preventDefault();if(e.repeat)return;T[e.code]=true;pul.add(e.code);ev.emit('tecla',e.code,e);});
   addEventListener('keyup',e=>{T[e.code]=false;});addEventListener('blur',()=>{for(const k in T)T[k]=false;M.izq=M.der=false;});
   cv.addEventListener('mousedown',e=>{tC=performance.now();if(tac.on)return;if(!puede())return;if(!M.preso&&!opc.sinCaptura&&!libreMouse){captura();if(e.button===0)return;}if(e.button===0){M.izq=true;pul.add('clic');}if(e.button===2){M.der=true;pul.add('clicD');}if(opc.sinCaptura||libreMouse)M.arr=e.button===1||e.button===0;});
   addEventListener('mouseup',e=>{if(e.button===0){M.izq=false;pul.add('sueltaI');}if(e.button===2)M.der=false;M.arr=false;});cv.addEventListener('contextmenu',e=>e.preventDefault());
-  addEventListener('mousemove',e=>{M.x=e.clientX/innerWidth;M.y=e.clientY/innerHeight;if(M.preso){if(performance.now()-tL<90)return;M.dx+=clamp(e.movementX,-160,160);M.dy+=clamp(e.movementY,-160,160);}else if((opc.sinCaptura||libreMouse)&&M.arr&&puede()){M.dx+=e.movementX*1.6;M.dy+=e.movementY*1.6;}});
+  addEventListener('mousemove',e=>{M.x=e.clientX/innerWidth;M.y=e.clientY/innerHeight;if(M.preso){if(performance.now()-tL<90)return;mv(e.movementX,e.movementY);}else if((opc.sinCaptura||libreMouse)&&M.arr&&puede()){M.dx+=e.movementX*1.6;M.dy+=e.movementY*1.6;}});
   addEventListener('wheel',e=>{if(puede())M.rueda+=Math.sign(e.deltaY);},{passive:true});
   document.addEventListener('pointerlockchange',()=>{const a=M.preso;M.preso=document.pointerLockElement===cv;tL=performance.now();if(M.preso&&!puede()){suelta();}if(a&&!M.preso){if(!adrede)ev.emit('suelto');adrede=false;}});
   // el navegador rechaza la captura si no viene de un clic (al salir de una cinemática, por ejemplo): se intenta otra vez con cada clic
-  let mal=0;document.addEventListener('pointerlockerror',()=>{if(performance.now()-tC<700&&performance.now()-tL>1600&&++mal>5)libreMouse=true;});document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)mal=0;});
+  let mal=0;document.addEventListener('pointerlockerror',()=>{if(performance.now()-tC<700&&performance.now()-tL>1600&&++mal>14)libreMouse=true;});document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)mal=0;});
   addEventListener('keydown',e=>{if(/^Key[WASD]$/.test(e.code)&&puede()&&!M.preso&&performance.now()-tL>1600)captura();});
   addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&tac.on){tac.on=false;document.body.classList.remove('tactil');}},true);
   if(matchMedia('(pointer:coarse)').matches)tactil();addEventListener('touchstart',tactil,{once:true,passive:true});}
-export function captura(){if(tac.on||opc.sinCaptura||M.preso||libreMouse)return;try{let p;try{p=cv.requestPointerLock({unadjustedMovement:false});}catch(x){p=cv.requestPointerLock();}if(p&&p.catch)p.catch(()=>{});}catch(e){libreMouse=true;}}
+export function captura(){if(tac.on||opc.sinCaptura||M.preso||libreMouse)return;try{let p;try{p=cv.requestPointerLock(opc.mouseP===0?{}:{unadjustedMovement:true});}catch(x){p=cv.requestPointerLock();}if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotSupportedError'){opc.mouseP=0;const q=cv.requestPointerLock();q&&q.catch&&q.catch(()=>{});}});}catch(e){libreMouse=true;}}
 let adrede=false;export function suelta(){if(M.preso){adrede=true;document.exitPointerLock();}}
 // sin captura: el cursor cerca del borde gira la vista
 export function bordes(dt){if(M.preso||tac.on||!(opc.sinCaptura||libreMouse)||!puede())return;const f=(v)=>{const d=v-.5;return Math.abs(d)>.34?(d-Math.sign(d)*.34)/.16:0;};M.dx+=f(M.x)*820*dt;M.dy+=f(M.y)*480*dt;}
