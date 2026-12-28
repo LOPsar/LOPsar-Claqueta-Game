@@ -11,6 +11,8 @@ export const REC=(d)=>new URL(MOVIL?'../rec/movil/'+d:'../rec/'+d,import.meta.ur
 export const $$=n=>'$'+Math.round(n).toLocaleString('en-US');
 export const ev={m:{},on(n,f){(this.m[n]=this.m[n]||[]).push(f);return f;},emit(n,...a){(this.m[n]||[]).slice().forEach(f=>f(...a));}};
 export const $=(s,r=document)=>r.querySelector(s);
+// append también acepta listas y se salta lo vacío, igual que h()
+{const a=Element.prototype.append;Element.prototype.append=function(...c){a.apply(this,c.flat(9).filter(x=>x!=null&&x!==false));};}
 export function h(t,p={},...c){const e=document.createElement(t);for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v===true?'':v);}for(const x of c.flat(9))if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x));return e;}
 // ruido suave
 const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};

@@ -89,3 +89,5 @@ body.convent #guia,body.convent #dist{display:none!important}
 
 .edI .edP{width:auto;max-width:100%;max-height:44vh;align-self:center}
 @media(max-height:520px){.vent:has(.crP)>small{display:none}.vent:has(.crP){gap:8px}}
+
+@media(max-height:520px){.vent canvas{max-height:52vh;width:auto!important;max-width:100%;margin:0 auto;display:block}}

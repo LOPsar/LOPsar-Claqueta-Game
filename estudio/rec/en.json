@@ -742,7 +742,6 @@
 "Sin balas. El Flaco vende en el callejón.": "Out of bullets. El Flaco sells them in the alley.",
 "Tu reputación cae.": "Your reputation drops.",
 "Despertaste en la clínica. La cuenta fue de ": "You woke up in the clinic. The bill was ",
-"Atropelló a alguien. Tu reputación cae.": "You ran someone over. Your reputation drops.",
 "¡Cuidado! Casi atropellas a alguien.": "Careful! You almost hit someone.",
 "Campo": "Field",
 "Aves de ": "Birds of ",
@@ -787,7 +786,6 @@
 "Dejarlo para otro día.": "Leave it for another day.",
 "Claro, yo me encargo. · ": "Sure, I'll handle it. · ",
 "Ahora no puedo.": "I can't right now.",
-"Dejó el encargo.": "You dropped the errand.",
 "el mural": "the mural",
 "el ave": "the bird",
 "la celebridad": "the celebrity",
@@ -1817,5 +1815,10 @@
 "Radio del carro": "Car radio",
 "Buenos días": "Good morning",
 "Buenas tardes": "Good afternoon",
-"Buenas noches": "Good evening"
+"Buenas noches": "Good evening",
+"Dejaste el encargo.": "You dropped the errand.",
+"Atropellaste a alguien. Tu reputación cae.": "You ran someone over. Your reputation drops.",
+"Reducir": "Lower",
+"Sí": "Yes",
+"A unos": "About"
 }
