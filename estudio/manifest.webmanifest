@@ -1,0 +1,1 @@
+{"name": "Claqueta Studio", "short_name": "Claqueta", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#161413", "theme_color": "#161413", "icons": [{"src": "rec/icono.png", "sizes": "512x512", "type": "image/png"}]}

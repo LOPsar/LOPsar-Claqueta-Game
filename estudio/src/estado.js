@@ -23,4 +23,4 @@ export function sana(d){if(!d||d.v!==2)return null;const f=nueva(),s=Object.assi
 export function lee(){try{return sana(JSON.parse(localStorage.getItem(LL)));}catch(e){return null;}}
 export function borra(){localStorage.removeItem(LL);}
 export const hora=m=>{m=((m??S.min)%1440+1440)%1440;const h=m/60|0;return(h%12||12)+':'+String(m%60|0).padStart(2,'0')+(h<12?' a. m.':' p. m.');};
-const OL='claqueta2_opc';export function leeOpc(){try{Object.assign(opc,JSON.parse(localStorage.getItem(OL)||'{}'));}catch(e){}}export function guardaOpc(){try{localStorage.setItem(OL,JSON.stringify(opc));}catch(e){}}
+const OL='claqueta2_opc';export function leeOpc(){try{if(matchMedia('(pointer:coarse)').matches)opc.cal=0;Object.assign(opc,JSON.parse(localStorage.getItem(OL)||'{}'));}catch(e){}}export function guardaOpc(){try{localStorage.setItem(OL,JSON.stringify(opc));}catch(e){}}
