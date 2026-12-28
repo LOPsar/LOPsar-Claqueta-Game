@@ -8,7 +8,7 @@ export const LL='claqueta2',ABRE=480,CIERRA=1140;
 export const nueva=()=>({v:2,dia:1,min:500,cash:300,xp:0,rep:0,ganado:0,gear:{camara:0,lentes:0,luces:1,audio:0,gimbal:0,dron:0,pc:0,fondos:0,decor:0},fondo:0,staff:{recep:0,asist:0,editor:0},ads:0,abierto:false,
  hot:['cam',null,null,null,null,null,null,null,null],sel:0,trk:null,cas:{net:0,met:{}},arm:{pis:0,rev:0,ammo:0},vida:100,fat:0,beb:0,ley:0,
  edits:[],leads:[],jobs:[],citas:[],nid:1,stats:{served:0,lost:0,jobs:0,five:0,best:0,gigs:0,side:0},ach:{},hoy:{in:0,out:0,n:0},story:0,storyI:-1,br:{},fl:{},gig:null,sq:{act:null,hechas:{}},hired:[],shAsg:{},edAsg:{},msgs:[],
- autos:[{t:'van',col:0xe9e6df,x:62,z:3.9,r:-Math.PI/2}],pos:null,fotos:[],look:{id:'yo',r:null,esc:1,n:'Rafa Solano'},cs:{f:2.8,iso:400,nd:0,sh:125,fps:24,wb:5600,foc:35,auto:true,af:true},cinev:{},est:{luz:[1,0,0,0]},dias:0,tono:0});
+ videos:[],cont:null,red:0,autos:[{t:'van',col:0xe9e6df,x:62,z:3.9,r:-Math.PI/2}],pos:null,fotos:[],look:{id:'yo',r:null,esc:1,n:'Rafa Solano'},cs:{f:2.8,iso:400,nd:0,sh:125,fps:24,wb:5600,foc:35,auto:true,af:true},cinev:{},est:{luz:[1,0,0,0]},dias:0,tono:0});
 export let S=nueva();
 export function pon(s){S=s;ponNom();}
 YO.pide=()=>S.look.r||(S.look.r=JSON.parse(JSON.stringify(RECETAS.mateo)));

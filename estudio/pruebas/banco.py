@@ -21,7 +21,8 @@ except Exception as e:print('NO CARGA',errs[:8],pg.evaluate("(document.querySele
 def js(x):
     x=x.strip()
     return pg.evaluate("async()=>{"+x+"}") if ('return ' in x or ';' in x) and not x.startswith('(') else pg.evaluate(x)
-def mods():pg.evaluate("""(async()=>{for(const[k,f]of Object.entries({E:'estado',P:'jugador',MU:'mundo',ES:'estudio',C:'camara',CA:'calle',TR:'trabajos',SE:'secundarias',HI:'historia',NE:'negocios',UI:'ui',EN:'entrada',G:'gente',TE:'telefono',MP:'mapa',CI:'cielo',MO:'modulos',B:'base',AC:'acciones',DA:'datos',ED:'edicion',CR:'carros',CN:'cine',ID:'idioma',GU:'guia'}))window['m'+k]=await import('./src/'+f+'.js')})()""")
+def mods():
+    pg.evaluate("window.__libre=0");pg.evaluate("""(async()=>{for(const[k,f]of Object.entries({E:'estado',P:'jugador',MU:'mundo',ES:'estudio',C:'camara',CA:'calle',TR:'trabajos',SE:'secundarias',HI:'historia',NE:'negocios',UI:'ui',EN:'entrada',G:'gente',TE:'telefono',MP:'mapa',CI:'cielo',MO:'modulos',B:'base',AC:'acciones',DA:'datos',ED:'edicion',CR:'carros',CN:'cine',ID:'idioma',GU:'guia'}))window['m'+k]=await import('./src/'+f+'.js')})()""")
 AUTO=True
 def cierra():pg.evaluate("mUI.cierra(true);mUI.finDial();0")
 def para():pg.evaluate("window.__libre=0")
