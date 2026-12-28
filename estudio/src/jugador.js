@@ -4,7 +4,7 @@ import {T,M,eje,pulso,tac,pad} from './entrada.js';
 import * as MU from './mundo.js';
 import {suelo,resuelve,rayo,libre,adentro,alt} from './mundo.js';
 import {S,enMano,G_,ITEMS} from './estado.js';
-import {persona,pisa,esHombre,enMoto} from './gente.js';
+import {persona,pisa,esHombre,enMoto,hazYo,YO} from './gente.js';
 import {Carro,FICHAS} from './carros.js';
 import {camaraMod,micMod,gimMod,dronMod,armaMod} from './equipo.js';
 import {autos,peat,parq,quitaPar,ponJug,actores,fijos,asusta} from './calle.js';
@@ -13,7 +13,7 @@ import {chispas,polvo} from './efectos.js';
 export const P={x:82,y:.15,z:-5,vy:0,yaw:0,pitch:0,vx:0,vz:0,suelo:true,tp:false,carro:null,apunta:false,quieto:false,asi:null,ojo:V3(0,1.6,0),per:null,item:null,itK:'',zoom:0,v:0,techo:false,r:.32,bob:0,mareo:0,dron:null,tCam:3.6,sac:0};
 export const cam=new THREE.PerspectiveCamera(66,1,.06,2400);cam.fr=new THREE.Frustum();cam.zf=1;
 export const VH={van:{n:'Furgoneta Claqueta',p:0,q:0,vm:27,ac:5.6,fr:13,gi:.52,ag:7.5},hatch:{n:'Hatchback',p:5200,q:2,vm:31,ac:6.8,fr:15,gi:.58,ag:8.5},moto:{n:'Moto urbana',p:2800,q:1,vm:36,ac:10,fr:16,gi:.62,ag:8},sedan:{n:'Sedán',p:7500,q:3,vm:36,ac:7.6,fr:15,gi:.55,ag:8.6},clasico:{n:'Clásico de colección',p:21000,q:5,vm:38,ac:8,fr:12,gi:.5,ag:6.4},suv:{n:'Todoterreno',p:18000,q:5,vm:34,ac:7,fr:14,gi:.53,ag:8.6},pickup:{n:'Pickup 4x4',p:16000,q:5,vm:34,ac:7.2,fr:14,gi:.5,ag:8.4},deportivo:{n:'Deportivo',p:52000,q:7,vm:58,ac:13.5,fr:20,gi:.52,ag:9.5},heli:{n:'Helicóptero',p:380000,q:9,vm:46,ac:12,fr:9,gi:1,ag:5},bus:{n:'Autobús',p:0,q:0,vm:21,ac:3.4,fr:9,gi:.5,ag:7},camion:{n:'Camión',p:0,q:0,vm:23,ac:3.8,fr:9,gi:.5,ag:7}};
-export async function hazCuerpo(){const L=S.look;if(P.per)P.per.quita();const p=await persona(L.id,{ropa:L.ropa,pelo:L.pelo,esc:L.esc||1});P.per=p;p.fijaHi=true;p.lejos=999;MU.escena.add(p.g);p.pon('parado',{fade:0});p.post=postura;P.ojoA=p.t.alto*(L.esc||1)*.925;return p;}
+export async function hazCuerpo(){const L=S.look;let p;try{if(L.id==='yo')await hazYo(L.r||YO.pide());p=await persona(L.id,{esc:1});}catch(e){console.warn(e);p=await persona('mateo',{esc:1});}if(P.per)P.per.quita();P.per=p;p.fijaHi=true;p.lejos=999;MU.escena.add(p.g);p.pon('parado',{fade:0});p.post=postura;P.ojoA=p.t.alto*(L.esc||1)*.925;return p;}
 const v1=V3(),v2=V3(),v3=V3(),q1=new THREE.Quaternion(),eu=new THREE.Euler(0,0,0,'YXZ');
 // ---------- objeto en la mano
 const itG=new THREE.Group();let itM=null;export const objeto=()=>itM;

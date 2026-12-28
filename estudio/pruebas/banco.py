@@ -15,7 +15,9 @@ cx=br.new_context(viewport={'width':vw,'height':vh},has_touch=bool(os.environ.ge
 cx.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
 pg=cx.new_page();pg.on('pageerror',lambda e:errs.append('PAGE '+str(e)[:200]+' | '+(e.stack or '')[:260]));pg.on('console',lambda m:errs.append('CON '+m.text[:200]) if m.type=='error' and 'Failed to load' not in m.text else None)
 pg.add_init_script("window.__sinCine=1;const o=JSON.parse(localStorage.getItem('claqueta2_opc')||'{}');Object.assign(o,{fija:1,idioma:'%s',cal0:1,cal:1,voz:0,vol:0});localStorage.setItem('claqueta2_opc',JSON.stringify(o));const RAF=window.requestAnimationFrame;window.__raf=RAF;window.requestAnimationFrame=f=>window.__libre===0?0:RAF(f);"%os.environ.get('LG','es'))
-t0=time.time();pg.goto(U);pg.wait_for_function("window.J&&J.listo",timeout=240000)
+t0=time.time();pg.goto(U);
+try:pg.wait_for_function("window.J&&J.listo",timeout=70000)
+except Exception as e:print('NO CARGA',errs[:8],pg.evaluate("(document.querySelector('#cargaT')||{}).textContent"));os._exit(1)
 def js(x):
     x=x.strip()
     return pg.evaluate("async()=>{"+x+"}") if ('return ' in x or ';' in x) and not x.startswith('(') else pg.evaluate(x)

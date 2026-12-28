@@ -1,5 +1,9 @@
 // Español por defecto; en inglés se busca cada frase en el diccionario.
 import {opc} from './base.js';
+// el texto con tu nombre recuerda de qué frase salió: así encuentra su voz grabada
+export const ORIG=new Map();export const NOM={n:'Rafa',f:false};
+const FEM=[[/\bmijo\b/g,'mija'],[/no vaya, muchacho\b/g,'no vaya, muchacha'],[/^«Yo manejaba([^]*)Lo espero en/,'«Yo manejaba$1La espero en'],[/¿Lo acompaño a la puerta/g,'¿La acompaño a la puerta'],[/\bArmado\./g,'Armada.'],[/ese portón armado\b/g,'ese portón armada'],[/Get some sleep, son\./g,'Get some sleep, dear.'],[/not to go, kid\b/g,'not to go, girl']];
+export function conN(t){if(typeof t!=='string')return t;let r=t.replace(/\bRafael\b|\bRafa\b/g,NOM.n);if(NOM.f)for(const[a,b]of FEM)r=r.replace(a,b);if(r!==t)ORIG.set(r,ORIG.get(t)||t);return r;}
 let EN=null;export async function cargaIdioma(){if(opc.idioma==='en'&&!EN){EN={};try{const a=await(await fetch(new URL('../../voz/en.json',import.meta.url))).json();Object.assign(EN,a.t||a,a.u);}catch(e){}try{Object.assign(EN,await(await fetch(new URL('../rec/en.json',import.meta.url))).json());}catch(e){}}}
 // frases armadas en el momento ("Rodaje en X · entrega el día 6"): se traducen por partes si la mayor parte está en el diccionario
 let RX=null,ING=null;const MEM=new Map();function partes(s){if(MEM.has(s))return MEM.get(s);if(!RX){const L=/[\p{L}\d]/u,K=Object.keys(EN).filter(k=>k.trim().length>=2&&/\p{L}/u.test(k)).sort((a,b)=>b.length-a.length);RX=new RegExp(K.map(k=>(L.test(k[0])?'(?<![\\p{L}\\d])':'')+k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+(L.test(k[k.length-1])?'(?![\\p{L}\\d])':'')).join('|'),'gu');ING=new Set(Object.values(EN).join(' ').toLowerCase().match(/[a-z]{3,}/g));}

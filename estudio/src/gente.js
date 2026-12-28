@@ -7,7 +7,11 @@ export const HUE=['root','spine','chest','neck','head','shL','elL','wrL','hipL',
 const ARR=new Set([1,2,3,4,5,6,7,11,12,13]);           // huesos de la mitad de arriba
 export const TODOS=['aurelio','lola','vega','chepe','flaco','tito','lucia','andres','valeria','kevin','rosa','diego','camila','jorge','novia','sara','mateo','nia','samuel','mei','kenji','carmen','luis'];
 export const HOMBRES=['aurelio','vega','chepe','flaco','tito','andres','kevin','diego','jorge','mateo','samuel','kenji','luis'];
-export const esHombre=id=>HOMBRES.includes(id);
+// el personaje propio, armado con el creador: se llama 'yo'
+export const YO={r:null,k:'',pide:()=>null};export const esHombre=id=>id==='yo'?!!(YO.r||YO.pide())&&(YO.r||YO.pide()).g==='m':HOMBRES.includes(id);
+export async function hazYo(r){const k=JSON.stringify(r);if(T.yo&&T.yo.ok&&YO.k===k)return T.yo;const{arma3d}=await import('./creador.js'),a=await arma3d(JSON.parse(k));const viejo=HI.get('yo'),t={},p=[];a.scene.updateMatrixWorld(true);t.hue=a.huesos;t.pos=t.hue.map(q=>q.position.clone());const v=new THREE.BufferGeometry();for(const[n,s]of[['position',3],['normal',3],['uv',2],['skinWeight',4]])v.setAttribute(n,new THREE.BufferAttribute(new Float32Array(3*s),s));v.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint16Array(12),4));t.g1=t.g2=v;t.i1=t.i2=t.hue.map(q=>q.matrixWorld.clone().invert());t.map=null;t.mat={map:null};t.cad=t.pos[0].y;t.alto=a.alto;t.propio=true;
+  a.scene.traverse(o=>{if(!o.isSkinnedMesh)return;const m=o.material;m.envMapIntensity=.85;if(m.name==='piel')piel(m);if(m.name==='cejas'||m.name==='pestanas'){m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;}if(m.name==='ojos')m.envMapIntensity=1.4;if(m.name==='piel')punos(o);p.push({n:m.name,geo:o.geometry,mat:m,inv:o.skeleton.boneInverses,dic:o.morphTargetDictionary,ej:{ejL:o.userData.ejL,ejR:o.userData.ejR}});});
+  t.ok=t;T.yo=t;YO.r=r;YO.k=k;HI.set('yo',{uso:1e15,ok:p,usan:1});if(viejo&&viejo.ok)setTimeout(()=>viejo.ok.forEach(q=>{q.geo.dispose();q.mat.dispose();}),4000);return t;}
 export let CLIPS={};let AB=null;const T={};              // plantillas
 const pedir=(u,t)=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r[t]();});
 export async function cargaAnims(){[CLIPS,AB]=await Promise.all([pedir(R+'anims.json','json'),pedir(R+'anims.bin','arrayBuffer').then(b=>new Int16Array(b))]);}
@@ -17,7 +21,7 @@ const TINTE=`
 #endif`;
 function matAtlas(m){const n=new THREE.MeshStandardMaterial({map:m.map,roughness:.78,metalness:0,alphaTest:.4,side:THREE.DoubleSide,envMapIntensity:.8});n.userData.u={uRopa:{value:new THREE.Color(1,1,1)},uPelo:{value:new THREE.Color(1,1,1)}};
   n.onBeforeCompile=s=>{Object.assign(s.uniforms,n.userData.u);s.fragmentShader='uniform vec3 uRopa,uPelo;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+TINTE);};n.customProgramCacheKey=()=>'atlas';return n;}
-export async function plantilla(id){
+export async function plantilla(id){if(id==='yo'){if(T.yo&&T.yo.ok)return T.yo;return hazYo(YO.pide());}
   if(T[id])return T[id].ok||T[id].pr;const t=T[id]={};
   return t.pr=LD.loadAsync(REC('gente/')+id+'.glb').then(g=>{g.scene.updateMatrixWorld(true);const L={};g.scene.traverse(o=>{if(o.isSkinnedMesh)L[o.name]=o;});const a=L.L1,b=L.L2;
     t.hue=HUE.map(n=>a.skeleton.bones.find(q=>q.name===n));t.pos=t.hue.map(q=>q.position.clone());t.g1=a.geometry;t.g2=b.geometry;t.i1=HUE.map(n=>a.skeleton.boneInverses[a.skeleton.bones.findIndex(q=>q.name===n)]);t.i2=HUE.map(n=>b.skeleton.boneInverses[b.skeleton.bones.findIndex(q=>q.name===n)]);
@@ -65,7 +69,7 @@ export class Persona{
   dice(seg){this.hab=seg;return this;}
   gesto(g){Object.assign(this.gt,{sonrisa:.1,sorpresa:0,enojo:0},g);return this;}
   aplica(){const b=this.b,p=this.pose;for(let i=0;i<17;i++){const k=i*4;b[i].quaternion.set(p[k],p[k+1],p[k+2],p[k+3]).normalize();}const c=this.t.cad*2,o=this.t.pos[0];b[0].position.set(o.x+p[68]*c,o.y+p[69]*c,o.z+p[70]*c);}
-  nivel(d,cam){ // d: distancia a la cámara
+  nivel(d,cam){if(this.t.propio){if(!this.hi){const h=HI.get('yo');if(h)this.montaHi(h);}this.L1.visible=this.L2.visible=false;return;}
     const q=Persona.cal,far=d>(q>1?17:q>0?12:8)*(cam?.zf||1),quiere=!far&&d<(q>1?6.5:q>0?4.6:3)*(cam?.zf||1)||this.fijaHi;
     if(quiere){const h=plantillaHi(this.id,this.fijaHi);if(h.ok&&!this.hi)this.montaHi(h);}else if(this.hi&&d>8*(cam?.zf||1))this.quitaHi();
     const usa=this.hi&&!far;this.L1.visible=!usa&&!far;this.L2.visible=!usa&&far;if(this.hi)this.hi.forEach(m=>m.visible=usa);}

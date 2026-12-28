@@ -10,6 +10,6 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;c
   if(u.origin!==location.origin){if(/fonts\.(googleapis|gstatic)\.com$|cdn\.jsdelivr\.net$/.test(u.hostname))e.respondWith(caches.open(C).then(async c=>await c.match(q.url)||fetch(q)));return;}
   const k=q.mode==='navigate'?new URL('index.html',self.registration.scope).href:u.origin+u.pathname;
   e.respondWith((async()=>{const c=await caches.open(C);
-    if(FIJO.test(u.pathname)){const r=await c.match(k);if(r)return trozo(q,r);return fetch(q);}
+    if(FIJO.test(u.pathname)){const r=await c.match(k);if(r)return trozo(q,r);const n=await fetch(q);if(n.ok&&/\/rec\/creador\//.test(u.pathname)&&await c.match(new URL('index.html',self.registration.scope).href))c.put(k,n.clone());return n;}
     try{return await Promise.race([fetch(u.href,{cache:'no-cache',credentials:'same-origin'}),new Promise((_,b)=>setTimeout(()=>c.match(k).then(r=>r&&b(new Error('lento'))),5000))]);}
     catch(x){const r=await c.match(k);if(r)return r;throw x;}})());});
