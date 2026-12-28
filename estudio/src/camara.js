@@ -1,4 +1,5 @@
 // La cámara de verdad: focal, diafragma, obturación, ISO, ND, enfoque, y una sola forma de calificar una toma.
+import {cuadro} from './grabar.js';
 import {THREE,clamp,lerp,rnd,$,h,ev,opc,V3,suave} from './base.js';
 import {T,M,pulso,tac,eje} from './entrada.js';
 import {S,G_,guarda} from './estado.js';
@@ -76,6 +77,6 @@ export function recoge(){if(!CAM.dron)return;MU.escena.remove(CAM.dron.m);CAM.dr
 function vuela(dt){const d=CAM.dron,[ex,ey]=eje(),s=Math.sin(P.yaw),k=Math.cos(P.yaw),sp=S.gear.dron>1?15:10,up=(T.Space?1:0)-(T.KeyC||T.ControlLeft?1:0);const f=Math.min(1,dt*1.8);d.vx+=((ex*k+ey*s)*sp-d.vx)*f;d.vz+=((-ex*s+ey*k)*sp-d.vz)*f;d.vy+=(up*5-d.vy)*f;const n={x:d.x+d.vx*dt,z:d.z+d.vz*dt};if(MU.resuelve(n,.35,d.y-.2,.5,0)){d.vx*=.2;d.vz*=.2;}const R=G_('dron')>1?160:95,q=Math.hypot(n.x-P.x,n.z-P.z);if(q<R){d.x=n.x;d.z=n.z;}else{d.vx=d.vz=0;}d.y=clamp(d.y+d.vy*dt,suelo(d.x,d.z,d.y)+.6,P.y+70);d.m.position.set(d.x,d.y,d.z);d.m.rotation.set(clamp(d.vz*.02,-.3,.3),P.yaw,0);d.m.userData.he.forEach(e=>e.rotation.y+=dt*60);cam.position.set(d.x,d.y-.12,d.z);d.m.visible=false;cam.updateMatrixWorld();cam.fr.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));}
 // ---------- captura de la imagen ya terminada
 let pide=null;export function captura(w,hh,cb,q=.72){pide={w,hh,cb,q};}
-export function trasPinta(cv){if(!pide)return;const{w,hh,cb,q}=pide;pide=null;const c=document.createElement('canvas');c.width=w;c.height=hh;const a=cv.width/cv.height,b=w/hh;let sx=0,sy=0,sw=cv.width,sh=cv.height;if(a>b){sw=sh*b;sx=(cv.width-sw)/2;}else{sh=sw/b;sy=(cv.height-sh)/2;}c.getContext('2d').drawImage(cv,sx,sy,sw,sh,0,0,w,hh);cb(c.toDataURL('image/jpeg',q));}
+export function trasPinta(cv){cuadro(cv);if(!pide)return;const{w,hh,cb,q}=pide;pide=null;const c=document.createElement('canvas');c.width=w;c.height=hh;const a=cv.width/cv.height,b=w/hh;let sx=0,sy=0,sw=cv.width,sh=cv.height;if(a>b){sw=sh*b;sx=(cv.width-sw)/2;}else{sh=sw/b;sy=(cv.height-sh)/2;}c.getContext('2d').drawImage(cv,sx,sy,sw,sh,0,0,w,hh);cb(c.toDataURL('image/jpeg',q));}
 export function guardaFoto(u,t,q){S.fotos.unshift({u,t,q,d:S.dia});if(S.fotos.length>24)S.fotos.length=24;}
 export function disparo(cb){ev.emit('obturador');captura(480,320,u=>{CAM.neg=.09;cb(u);});}
