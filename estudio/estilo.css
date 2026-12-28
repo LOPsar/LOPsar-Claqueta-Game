@@ -52,3 +52,4 @@ body.sinhud #tac,body.convent #tac{display:none!important}.tactil #vit,.tactil #
 .tactil #visor .exp{bottom:calc(8% + 104px)}.tactil #prom{pointer-events:auto}.tactil #prom kbd{display:none}.tactil #prom{padding:10px 16px}
 .tactil #vit{display:block;left:calc(18px + env(safe-area-inset-left));bottom:88px;transform:scale(.8);transform-origin:0 100%}.tactil #tel.on{height:calc(100dvh - 16px)}.tactil #ini h1{font-size:min(17vh,72px)}
 #tac:not(.f):not(.carro) [data-k=KeyF]{display:none!important}#tac.nada [data-k=der]{display:none}
+@media(max-height:460px){#ini h1{font-size:46px!important}#ini .ops button{min-height:32px!important;padding-top:2px!important;padding-bottom:2px!important}}

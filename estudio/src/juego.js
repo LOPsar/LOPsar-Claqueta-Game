@@ -1,5 +1,5 @@
 // Arranque y ciclo principal.
-import {THREE,$,h,ev,opc,clamp,lerp,V3,angD,$$,pick,rnd} from './base.js';
+import {THREE,MOVIL,$,h,ev,opc,clamp,lerp,V3,angD,$$,pick,rnd} from './base.js';
 import * as EN from './entrada.js';
 import {T,M,pulso,tac} from './entrada.js';
 import * as TA from './taller.js';
@@ -22,7 +22,9 @@ import {cargaIdioma,tr} from './idioma.js';
 import * as HUD from './hud.js';
 import * as MOD from './modulos.js';
 const cv=$('#gl');export const J={listo:false,jugando:false,pausa:false,t:0,fps:60,cine:false,vel:1};let R,escena;window.J=J;
-export async function arranca(){leeOpc();await cargaIdioma();document.documentElement.lang=opc.idioma;if(opc.cal0===undefined){const mov=matchMedia('(pointer:coarse)').matches;opc.cal=mov?0:1;opc.cal0=1;}
+export async function arranca(){leeOpc();await cargaIdioma();document.documentElement.lang=opc.idioma;if(opc.cal0===undefined){opc.cal=1;opc.cal0=1;}
+  if(MOVIL){if(!opc.tel){opc.tel=1;opc.cal=1;opc.escala=1;}if(localStorage.getItem('claqueta2_viva')){localStorage.removeItem('claqueta2_viva');if(opc.cal>0){opc.cal=0;setTimeout(()=>aviso('El teléfono cerró el juego la última vez. Bajé un poco los detalles; puedes cambiarlo en Ajustes.',7000),9000);}}guardaOpc();localStorage.setItem('claqueta2_viva','1');}
+  const viva=v=>{if(!MOVIL)return;v?localStorage.setItem('claqueta2_viva','1'):localStorage.removeItem('claqueta2_viva');};addEventListener('pagehide',()=>viva(0));document.addEventListener('visibilitychange',()=>viva(!document.hidden));
   let n=0;const N=8*2+11+10,b=$('#carga .lin i'),su=()=>{b.style.width=Math.min(100,++n/N*100)+'%';};
   try{R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',stencil:false});}catch(e){$('#cargaT').textContent=tr('Este navegador no pudo iniciar los gráficos 3D. Prueba con Chrome o Edge actualizados y la aceleración por hardware activada.');return;}
   R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.info.autoReset=false;escena=new THREE.Scene();Persona.cal=opc.cal;Carro.lim=[22,34,48][opc.cal];cv.addEventListener('webglcontextlost',e=>{e.preventDefault();aviso('Se perdió la tarjeta gráfica. Recarga la página; tu partida está guardada.',9e5);});
@@ -69,6 +71,6 @@ export function paso(dt,t){ultimo=t;if(dt<=0)dt=.001;J.fps=lerp(J.fps,1/dt,.04);
   if(CAM.neg>0){CAM.neg-=dt;IM.fundido=1;}else if(!J.cine)IM.fundido=0;IM.desa=P.mareo||(S.beb>45?(S.beb-45)*.00012:0);MU.reparteCopias(dt,cam.position.x,cam.position.z,-Math.sin(P.yaw),-Math.cos(P.yaw));EF.tickEfectos(dt,cam,C.dentro>.5);
   if(J.vitrina){const V=J.vitrina;V.tick(dt);R.setRenderTarget(null);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=THREE.SRGBColorSpace;R.render(V.sc,V.cm);R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;}else if(!J.sinPinta)CI.pinta(cam);if(!J.sinPinta)KM.trasPinta(cv);sF+=dt;if(sF>.12){sF=0;HUD.refresca(J);}
   // si va lento, baja la resolución sola
-  if(J.jugando&&!opc.fija&&(nF+=dt)>4){nF=0;if(J.fps<33&&(opc.escala||1)>.6){opc.escala=Math.max(.6,(opc.escala||1)-.1);CI.tam();}else if(J.fps>57&&(opc.escala||1)<1){opc.escala=Math.min(1,(opc.escala||1)+.05);CI.tam();}}}
+  if(J.jugando&&!opc.fija&&(nF+=dt)>4){nF=0;if(J.fps<33&&(opc.escala||1)>(MOVIL?.75:.6)){opc.escala=Math.max(MOVIL?.75:.6,(opc.escala||1)-.1);CI.tam();}else if(J.fps>57&&(opc.escala||1)<1){opc.escala=Math.min(1,(opc.escala||1)+.05);CI.tam();}}}
 ev.on('usa',()=>{if(cand&&cand.txt)cand.fn();});J.paso=paso;addEventListener('beforeunload',()=>{if(J.jugando){posicion();guarda();}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.jugando){posicion();guarda();}});
 arranca().catch(e=>{console.error(e);const q=$('#cargaT');if(q)q.textContent=tr('No se pudo cargar el juego')+': '+e.message;});

@@ -1,5 +1,5 @@
 // La ciudad: trazado, alturas, cuadras que se construyen al acercarse, pisos y choques.
-import {liviana} from './base.js';
+import {liviana,MOVIL,REC} from './base.js';
 import {THREE,azar,clamp,lerp,suave,fbm,ruido,ev} from './base.js';
 import {Taller,U,matMundo,matHojas,matVidrio,CAPA} from './taller.js';
 import {edificio,casa,nave,mata,PAL} from './obra.js';
@@ -66,7 +66,7 @@ export function suelo(x,z,y=1e3){let b;const u=((x-X0)%PX+PX)%PX,v=((z-Z0)%PZ+PZ
   const a=PI.get(kk(Math.floor(x/G),Math.floor(z/G)));if(a)for(const p of a){if(p.lote||x<p.x0||x>p.x1||z<p.z0||z>p.z1)continue;let h=p.y;if(p.r){const c=(x-p.cx)*p.dx+(z-p.cz)*p.dz;h=lerp(p.r[0],p.r[1],clamp(c/p.L+.5));}if(h<=y+.62&&h>b)b=h;}return b;}
 export const enSuper=(x,z)=>{const[i,j]=celdaDe(x,z);const s=supDe(i,j);if(!s)return false;const a=X0+s.i0*PX+4.8,b=X0+(s.i1+1)*PX-4.8,c=Z0+s.j0*PZ+4.8,d=Z0+(s.j1+1)*PZ-4.8;return x>a&&x<b&&z>c&&z<d;};
 // ---------- objetos repetidos: un solo dibujo por modelo en todo el mundo
-const LD=new GLTFLoader(),RP=new URL('../rec/props/',import.meta.url).href;export let PB={};const MP={};export let escena;
+const LD=new GLTFLoader(),RP=REC('props/');export let PB={};const MP={};export let escena;
 export class Reserva{ // conjunto de copias que se rehace según la distancia
   constructor(partes,cap,lim,sombra=true){this.cap=cap;this.lim=lim;this.it=new Set();this.m=partes.map(p=>{const m=new THREE.InstancedMesh(p.geo,p.mat,cap);m.count=0;m.frustumCulled=false;m.castShadow=sombra;m.receiveShadow=true;m.matrixAutoUpdate=false;escena.add(m);return m;});this.suc=true;}
   mas(o){this.it.add(o);this.suc=true;}menos(o){this.it.delete(o);this.suc=true;}
@@ -177,7 +177,7 @@ function costa(T,i,c){const x0=X0+i*PX,x1=x0+PX,z0=Z1,n=8;const y=(x,z)=>alt(x,z
   if(i>4&&i<11)for(let a=0;a<5;a++){const x=x0+T.R.r(6,90),z=z0+T.R.r(26,46);T.en(x,y(x,z),z,T.R.r(-.3,.3),()=>{const cc=T.R.p([0xd8452f,0x2f7a8a,0xe0a030,0xf0ead8]);T.cil(0,0,0,.03,2.1,{capa:'madclara',n:6});T.cil(0,1.9,0,1.25,.45,{capa:'tela',col:cc,n:10,r2:.04,sinTapa:1});T.box(1.3,.22,0,.65,.06,1.8,{capa:'tela',col:0xf4efe2});T.box(1.3,0,-.7,.6,.22,.05,{capa:'madclara'}).box(1.3,0,.7,.6,.22,.05,{capa:'madclara'});});}}
 export {fuente,ponArb};
 // ---------- vida: carga y descarga alrededor del jugador
-let cola=[],act=null,ultC='',RAD=[150,215,290];const distC=(k,x,z)=>{const[i,j]=k.split(',').map(Number),s=supDe(i,j),x0=X0+i*PX,z0=Z0+j*PZ,x1=x0+(s?(s.i1-s.i0+1):1)*PX,z1=z0+(s?(s.j1-s.j0+1):1)*PZ+(j===NZ-1?80:0);return Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1));};
+let cola=[],act=null,ultC='',RAD=MOVIL?[115,145,190]:[150,215,290];const distC=(k,x,z)=>{const[i,j]=k.split(',').map(Number),s=supDe(i,j),x0=X0+i*PX,z0=Z0+j*PZ,x1=x0+(s?(s.i1-s.i0+1):1)*PX,z1=z0+(s?(s.j1-s.j0+1):1)*PZ+(j===NZ-1?80:0);return Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1));};
 export function iniciaMundo(sc,pb){escena=sc;PB=pb;hazArboles();hazSilueta();
   // terreno de los alrededores y mar
   const g=new THREE.PlaneGeometry(3200,2600,80,65);g.rotateX(-Math.PI/2);const p=g.attributes.position,tn=[],cp=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-160;p.setZ(i,z);const den=x>X0-8&&x<X1+8&&z>Z0-8&&z<Z1+60;p.setY(i,den?-7:alt(x,z)-(x>X0-60&&x<X1+60&&z>Z0-60?1.2:.2)-(z>Z1+60?6:0));const v=.8+.3*fbm(x/90,z/90);tn.push(v*200,v*215,v*180,0);cp.push(p.getY(i)>95?CAPA.roca:CAPA.bosque);}g.computeVertexNormals();const uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/9,p.getZ(i)/9);g.setAttribute('tinte',new THREE.BufferAttribute(new Uint8Array(tn),4,true));g.setAttribute('capa',new THREE.BufferAttribute(new Uint8Array(cp),1));const m=new THREE.Mesh(g,matMundo);m.receiveShadow=false;m.matrixAutoUpdate=false;escena.add(m);}

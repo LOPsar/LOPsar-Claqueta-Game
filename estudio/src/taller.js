@@ -1,5 +1,5 @@
 // Constructor de geometría: casi todo el mundo se arma con un solo material de texturas en capas.
-import {THREE,azar} from './base.js';
+import {THREE,azar,MOVIL,REC} from './base.js';
 import {mergeVertices} from 'three/addons/BufferGeometryUtils.js';
 const R=new URL('../rec/tex/',import.meta.url).href;
 export const CAPA={};export let CAPAS=[];
@@ -10,9 +10,9 @@ async function imagen(u){const b=await(await fetch(u)).blob();return createImage
 export async function cargaMateriales(rend,cal,sube){
   CAPAS=await(await fetch(R+'capas.json')).json();CAPAS.forEach((c,i)=>CAPA[c.id]=i);const n=CAPAS.length;
   const arr=async(pre,s,srgb)=>{const c=document.createElement('canvas');c.width=c.height=s*2;const g=c.getContext('2d',{willReadFrequently:true}),o=new Uint8Array(n*s*s*4);
-    for(let i=0;i<n/4;i++){const im=await imagen(R+pre+i+'.webp');g.drawImage(im,0,0,s*2,s*2);im.close&&im.close();for(let k=0;k<4&&i*4+k<n;k++)o.set(g.getImageData((k%2)*s,(k>>1)*s,s,s).data,(i*4+k)*s*s*4);sube&&sube();}
+    for(let i=0;i<n/4;i++){const im=await imagen(REC('tex/')+pre+i+'.webp');g.drawImage(im,0,0,s*2,s*2);im.close&&im.close();for(let k=0;k<4&&i*4+k<n;k++)o.set(g.getImageData((k%2)*s,(k>>1)*s,s,s).data,(i*4+k)*s*s*4);sube&&sube();}
     const t=new THREE.DataArrayTexture(o,s,s,n);t.format=THREE.RGBAFormat;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=cal>1?8:cal>0?4:2;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null;};return t;};
-  U.uA.value=await arr('a',cal>0?1024:512,true);U.uN.value=await arr('n',cal>1?1024:512,false);
+  U.uA.value=await arr('a',cal>0&&!MOVIL?1024:512,true);U.uN.value=await arr('n',MOVIL?256:cal>1?1024:512,false);
   // --- material del mundo
   matMundo=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:.9});
   matMundo.onBeforeCompile=s=>{Object.assign(s.uniforms,U);

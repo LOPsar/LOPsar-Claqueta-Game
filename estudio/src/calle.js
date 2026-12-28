@@ -1,5 +1,5 @@
 // La calle viva: tráfico con carriles y semáforos, peatones que caminan por la acera y gente en su puesto.
-import {THREE,rnd,ri,pick,clamp,lerp,angD,ev,opc,V3,azar} from './base.js';
+import {THREE,MOVIL,rnd,ri,pick,clamp,lerp,angD,ev,opc,V3,azar} from './base.js';
 import * as MU from './mundo.js';
 import {X0,Z0,PX,PZ,NX,NZ,calleV,calleH,semaforo,suelo,alt,distDe,letra,estacionados,puestos,asientos,CUADRAS} from './mundo.js';
 import {Carro,FICHAS} from './carros.js';
@@ -32,7 +32,7 @@ export class Auto{constructor(i,j,d,s){this.i=i;this.j=j;this.d=d;this.s=s;const
     if(ds>0||!this.pu){this.pos();this.pu=1;}}
   get viva(){return autos.includes(this);}
   quita(){if(this.con)this.con.quita();MU.escena.remove(this.g);}}
-const NA=[7,13,20],NP=[9,17,28];let tS=0;
+const NA=MOVIL?[5,7,10]:[7,13,20],NP=MOVIL?[6,9,13]:[9,17,28];let tS=0;
 const lejosVista=(x,z,cam)=>{const d=Math.hypot(x-cam.position.x,z-cam.position.z);if(d<32)return false;if(d>95)return true;const fx=-Math.sin(cam.yaw),fz=-Math.cos(cam.yaw);return((x-cam.position.x)*fx+(z-cam.position.z)*fz)/d<.35;};
 function nuevoAuto(cam){for(let q=0;q<14;q++){const a=rnd(6.28),r=rnd(45,150),x=cam.position.x+Math.cos(a)*r,z=cam.position.z+Math.sin(a)*r;const i=Math.round((x-X0)/PX),j=Math.round((z-Z0)/PZ),d=ri(0,3);if(i<0||j<0||i>NX||j>NZ||!hay(i,j,d))continue;const L=(d%2?PZ:PX)-FR*2,s=rnd(4,L-12),D=DIR[d],n=nodo(i,j),px=n.x+D[0]*(FR+s),pz=n.z+D[1]*(FR+s);if(!lejosVista(px,pz,cam)||autos.some(o=>Math.hypot(o.g.position.x-px,o.g.position.z-pz)<14)||Math.hypot(jug.x-px,jug.z-pz)<20)continue;const dd=distDe(clamp(i,0,NX-1),clamp(j,0,NZ-1));if(MU.RURAL.has(dd)&&Math.random()<.6)continue;autos.push(new Auto(i,j,d,s));return;}}
 // ---------- peatones

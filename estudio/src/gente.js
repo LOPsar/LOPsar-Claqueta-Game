@@ -1,6 +1,6 @@
 // Personas: malla realista en tres niveles de detalle, animaciones capturadas y gestos de la cara.
 import * as THREE from 'three';
-import {liviana} from './base.js';
+import {liviana,MOVIL,REC} from './base.js';
 import {GLTFLoader} from 'three/addons/GLTFLoader.js';
 const R=new URL('../rec/',import.meta.url).href,LD=new GLTFLoader();
 export const HUE=['root','spine','chest','neck','head','shL','elL','wrL','hipL','knL','anL','shR','elR','wrR','hipR','knR','anR'];
@@ -19,7 +19,7 @@ function matAtlas(m){const n=new THREE.MeshStandardMaterial({map:m.map,roughness
   n.onBeforeCompile=s=>{Object.assign(s.uniforms,n.userData.u);s.fragmentShader='uniform vec3 uRopa,uPelo;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+TINTE);};n.customProgramCacheKey=()=>'atlas';return n;}
 export async function plantilla(id){
   if(T[id])return T[id].ok||T[id].pr;const t=T[id]={};
-  return t.pr=LD.loadAsync(R+'gente/'+id+'.glb').then(g=>{g.scene.updateMatrixWorld(true);const L={};g.scene.traverse(o=>{if(o.isSkinnedMesh)L[o.name]=o;});const a=L.L1,b=L.L2;
+  return t.pr=LD.loadAsync(REC('gente/')+id+'.glb').then(g=>{g.scene.updateMatrixWorld(true);const L={};g.scene.traverse(o=>{if(o.isSkinnedMesh)L[o.name]=o;});const a=L.L1,b=L.L2;
     t.hue=HUE.map(n=>a.skeleton.bones.find(q=>q.name===n));t.pos=t.hue.map(q=>q.position.clone());t.g1=a.geometry;t.g2=b.geometry;t.i1=HUE.map(n=>a.skeleton.boneInverses[a.skeleton.bones.findIndex(q=>q.name===n)]);t.i2=HUE.map(n=>b.skeleton.boneInverses[b.skeleton.bones.findIndex(q=>q.name===n)]);
     if(a.skeleton.bones.some((q,i)=>q.name!==HUE[i]))throw Error('orden de huesos '+id);
     t.map=a.material.map;liviana(a.material);t.map.anisotropy=4;t.mat=a.material;t.cad=t.pos[0].y;t.alto=1.7;t.g1.computeBoundingBox();const bb=t.g1.boundingBox.clone().applyMatrix4(t.i1[0]);t.alto=bb.max.y-bb.min.y;t.ok=t;return t;});
@@ -28,9 +28,9 @@ const HI=new Map();                                      // mallas de primer pla
 const NADA={ok:null};export function plantillaHi(id,fija){
   let h=HI.get(id);const n=performance.now();if(h){h.uso=n;return h;}
   // con el cupo lleno, solo entra alguien nuevo si otra persona lleva rato sin verse
-  if(HI.size>=[5,7,10][Persona.cal]){let v=null;for(const[k,x]of HI)if(x.ok&&!x.usan&&n-x.uso>2500&&(!v||x.uso<HI.get(v).uso))v=k;if(v){HI.get(v).ok.forEach(q=>{q.geo.dispose();['map','normalMap'].forEach(z=>q.mat[z]&&q.mat[z].dispose());q.mat.dispose();});HI.delete(v);}else if(!fija)return NADA;}
+  if(HI.size>=(MOVIL?[1,2,3]:[5,7,10])[Persona.cal]){let v=null;for(const[k,x]of HI)if(x.ok&&!x.usan&&n-x.uso>2500&&(!v||x.uso<HI.get(v).uso))v=k;if(v){HI.get(v).ok.forEach(q=>{q.geo.dispose();for(const z in q.mat)q.mat[z]&&q.mat[z].isTexture&&q.mat[z].dispose();q.mat.dispose();});HI.delete(v);}else if(!fija)return NADA;}
   h={uso:performance.now(),ok:null};HI.set(id,h);
-  h.pr=LD.loadAsync(R+'gente/'+id+'_h.glb').then(g=>{g.scene.updateMatrixWorld(true);const p=[];g.scene.traverse(o=>{if(o.isSkinnedMesh){const m=liviana(o.material);m.envMapIntensity=.85;if(m.map)m.map.anisotropy=8;
+  h.pr=LD.loadAsync(REC('gente/')+id+'_h.glb').then(g=>{g.scene.updateMatrixWorld(true);const p=[];g.scene.traverse(o=>{if(o.isSkinnedMesh){const m=liviana(o.material);m.envMapIntensity=.85;if(m.map)m.map.anisotropy=8;
       if(m.name==='piel'){m.roughness=.52;piel(m);}if(m.name==='cejas'||m.name==='pestanas'){m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;}if(m.name==='ojos'){m.roughness=.08;m.envMapIntensity=1.4;m.transparent=true;}
       if(m.name==='pelo'){m.alphaToCoverage=false;m.alphaTest=.38;m.roughness=.62;}
       if(m.name==='piel')punos(o);p.push({n:m.name,geo:o.geometry,mat:m,inv:HUE.map(n=>o.skeleton.boneInverses[o.skeleton.bones.findIndex(q=>q.name===n)]),dic:o.morphTargetDictionary,ej:{ejL:o.userData.ejL,ejR:o.userData.ejR}});}});h.ok=p;return p;}).catch(e=>{console.warn(e);HI.delete(id);});
