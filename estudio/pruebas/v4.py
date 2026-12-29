@@ -1,0 +1,11 @@
+js("mE.S.dia=3;mE.S.fl.cinev=1;mE.S.gear.camara=1;mG.Persona.cal=2;0")
+def lim():cierra();js("document.querySelectorAll('.vent').forEach(v=>v.remove());document.body.classList.add('sinhud');0")
+q=js("(()=>{const l=mMU.LUGARES.find(l=>l.tipo==='plaza');return[l.mk[0],l.mk[1]]})()")
+js("mE.S.min=570;0");ir(*q);sim(1)
+js("(async()=>{window.PP=[];for(const[i,id]of ['sara','aurelio','nia','kenji','lola','vega'].entries()){const p=await mG.persona(id,{});p.g.position.set(mP.P.x-2.2+i*.85,mP.P.y,mP.P.z-2.6);p.g.rotation.y=0;p.gesto({sonrisa:.5});mMU.escena.add(p.g);PP.push(p)}})();0");pg.wait_for_timeout(4000)
+js("(()=>{const c=PP[2].g.position;window.C3=new mB.THREE.PerspectiveCamera(24,innerWidth/innerHeight,.05,1500);C3.position.set(c.x+.4,c.y+1.62,c.z+2.5);C3.lookAt(c.x+.4,c.y+1.5,c.z);C3.updateMatrixWorld()})();0")
+js("(async()=>{for(let i=0;i<30;i++){PP.forEach(p=>p.tick(.03,C3));await new Promise(r=>setTimeout(r,20))}mCI.pinta(C3);mCI.pinta(C3)})();0");pg.wait_for_timeout(6000);lim();pg.screenshot(path=S+'/k_x0.png');js("PP.forEach(p=>p.quita());0")
+q=js("(()=>{const e=mMU.sitio.estudio.W(2,4);return[e[0],e[1]]})()")
+for i,(h,ll,a) in enumerate([(1290,0,1.57),(800,1,1.57),(1290,1,-1.57),(1050,0,-1.57)]):
+    js("mE.S.min=%d;0"%h);ir(*q);js("mP.P.yaw=%f;mP.P.pitch=.03;mE.S.sel=8;0"%a)
+    js("mCI.C.lluvia=%d;mCI.C.mojado=.9*%d;mCI.C.nublado=%f;0"%(ll,ll,.95 if ll else .25));js("window.__c=mE.S.clima;0");sim(1.0);js("mCI.C.lluvia=%d;mCI.C.mojado=.9*%d;mCI.C.nublado=%f;0"%(ll,ll,.95 if ll else .25));sim(.1);lim();foto('k_x%d'%(i+1))
