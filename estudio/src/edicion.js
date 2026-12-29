@@ -5,7 +5,7 @@ import {ventana,cierra,bt,bot,fila,aviso} from './ui.js';
 import {tr} from './idioma.js';
 import {GEAR} from './datos.js';
 const PL={gen:'General',med:'Medio',cerrado:'Primer plano',dial:'Diálogo',mov:'Movimiento',aereo:'Aérea',foto:'Foto'};
-export const pendientes=k=>S.edits.filter(o=>(!k||o.kind===k)&&!o.busy&&!o.done);
+export const pendientes=k=>S.edits.filter(o=>(!k||o.kind===k)&&!o.busy&&!o.done&&!(o.libre&&!(o.tomas||[]).length));
 export function abre(o,fin){o.busy=true;const vid=o.kind==='job',T=(o.tomas||[]).filter(t=>t.u);let notas=[];const sale=()=>{o.busy=false;cierra();};
   const color=(i,ac)=>{const N=vid?2:1,t=T.length?T[Math.min(i,T.length-1)]:null,pc=G_('pc');const obj={b:rnd(74,128),c:vid?rnd(84,120):100,s:rnd(55,145),t:rnd(-22,26)},cur={b:100,c:100,s:100,t:0},KS=vid?['b','c','s','t']:['b','s','t'],NO={b:['Brillo',40,170],c:['Contraste',50,160],s:['Color',0,200],t:['Temperatura',-50,50]},RG={b:80,c:80,s:130,t:60};
     const F=v=>`brightness(${v.b}%) contrast(${v.c}%) saturate(${v.s}%) sepia(${Math.max(0,v.t)}%) hue-rotate(${v.t<0?v.t*-.35:-v.t*.12}deg)`;const im=()=>t?h('img',{src:t.u,alt:''}):h('div',{style:'height:180px;background:linear-gradient(160deg,#6b8aa0,#d8b48a 60%,#5a4a3c);border-radius:6px'});const A=im(),B=im();A.style.filter=F(cur);B.style.filter=F(obj);

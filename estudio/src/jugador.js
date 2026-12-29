@@ -62,7 +62,7 @@ function camina(dt){const[ex,ey]=P.sinControl||P.asi?[0,0]:eje();const co=(T.Shi
 function animaCuerpo(dt){const p=P.per,g=p.g;if(P.carro)return;if(P.asi){const a=P.asi;g.position.set(a.x+Math.sin(a.r)*.02,a.y-.5*p.esc+.02,a.z+Math.cos(a.r)*.02);g.rotation.set(0,a.r,0);if(p.cl!=='sentado')p.pon('sentado');P.y=a.y-.45;P.x=a.x;P.z=a.z;return;}
   const fp=!P.tp;let cl='parado',vel=1,off=0;if(!P.suelo&&P.per.cl!=='salta')cl='aire';else if(P.v>.35){const adel=P.adel>=-.1;if(P.agK>.5){cl='agachaC';vel=P.v/pisa('agachaC',p);}else if(P.corre||P.v>3.4){cl='trota';vel=P.v/Math.max(1,pisa('trota',p))*1.05;}else if(!adel){cl='atras';vel=Math.max(.7,P.v/1.6);}else{cl=S.beb>55?'borracho':esHombre(p.id)?'camina':'camina3';vel=P.v/pisa(cl,p);}if(fp||P.apunta){off=adel?-P.lat*.75*(P.adel>.2?.6:1):P.lat*.6;}}else if(P.agK>.5)cl='agachado';else if(P.item==='pis'||P.item==='rev')cl='pistolaQ';
   if(p.cl!=='salta'||P.suelo||!p.fin&&p.tc>1)p.pon(cl,{vel,fade:.22});p.vel=vel;
-  let ry;if(fp||P.apunta)ry=P.yaw+Math.PI+off;else ry=P.v>.3?Math.atan2(P.vx,P.vz):g.rotation.y;const d=angD(ry,g.rotation.y);g.rotation.set(0,g.rotation.y+d*Math.min(1,dt*(fp?14:9)),0);const s=Math.sin(P.yaw),k=Math.cos(P.yaw),at=fp?.16+.10*clamp(-P.pitch):0;g.position.set(P.x+s*at,P.y,P.z+k*at);
+  let ry;if(fp||P.apunta)ry=P.yaw+Math.PI+off;else ry=P.v>.3?Math.atan2(P.vx,P.vz):g.rotation.y;const d=angD(ry,g.rotation.y);g.rotation.set(0,g.rotation.y+d*Math.min(1,dt*(fp?14:9)),0);const s=Math.sin(P.yaw),k=Math.cos(P.yaw),at=fp?.16+.10*clamp(-P.pitch):0,ab=fp?.24*clamp((-P.pitch-.8)/.5):0;g.position.set(P.x+s*(at+ab),P.y,P.z+k*(at+ab));
   p.look=P.tp&&!P.apunta?null:null;}
 // ---------- cámara
 export function ponCamara(dt){const o=P.ojo;let fov=66;

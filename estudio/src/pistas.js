@@ -6,7 +6,15 @@ export const PISTAS=[
  {id:'neon',n:'Avenida de noche',g:'Electrónica',m:'energia',b:122,ac:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],ba:'cuatro',ti:'sawtooth',me:[69,72,76,72,81,76]},
  {id:'cine',n:'El último rollo',g:'Emotiva',m:'emotiva',b:70,ac:[[57,60,64],[53,57,60],[48,55,60,64],[55,59,62]],ba:'no',ti:'triangle',me:[76,74,72,71,72,69]},
  {id:'firma',n:'Paso firme',g:'Corporativa',m:'seria',b:104,ac:[[62,66,69],[59,62,66],[55,59,62],[57,61,64]],ba:'pop',ti:'triangle',me:[74,78,81,78,76,74]},
- {id:'calle',n:'Esquina con ritmo',g:'Urbana',m:'urbana',b:92,ac:[[50,57,60,65],[46,53,58,62],[48,55,58,63],[45,52,57,60]],ba:'hip',ti:'sine',me:[74,77,74,72,69,72]}
+ {id:'calle',n:'Esquina con ritmo',g:'Urbana',m:'urbana',b:92,ac:[[50,57,60,65],[46,53,58,62],[48,55,58,63],[45,52,57,60]],ba:'hip',ti:'sine',me:[74,77,74,72,69,72]},
+ {id:'tercero',n:'El tercer piso',g:'Misteriosa',m:'misterio',b:62,ac:[[57,60,63],[56,59,62],[57,60,63,66],[53,56,59]],ba:'no',ti:'sine',me:[69,68,72,63,69,75]},
+ {id:'persec',n:'Sin frenos',g:'De persecución',m:'accion',b:142,ac:[[45,52,57],[45,51,57],[43,50,55],[46,52,58]],ba:'cuatro',ti:'sawtooth',me:[69,70,69,67,69,72]},
+ {id:'postal',n:'Postal de 1964',g:'Nostálgica',m:'nostalgia',b:76,ac:[[60,64,67,71],[57,60,64,67],[62,65,69,72],[55,59,62,65]],ba:'suave',ti:'triangle',me:[79,76,74,72,71,67]},
+ {id:'tamal',n:'Tamal ajeno',g:'De comedia',m:'comedia',b:128,ac:[[60,64,67],[62,65,69],[55,59,62],[60,64,67]],ba:'pop',ti:'square',me:[72,75,76,79,75,72]},
+ {id:'faro',n:'El faro y tú',g:'Romántica',m:'romance',b:66,ac:[[53,57,60,64],[55,59,62,65],[52,55,59,62],[57,60,64,67]],ba:'suave',ti:'sine',me:[77,76,72,74,72,69]},
+ {id:'grande',n:'La gran salida',g:'Épica',m:'epica',b:88,ac:[[50,57,62,65],[46,53,58,62],[53,57,60,65],[48,55,60,64]],ba:'hip',ti:'sawtooth',me:[74,77,81,79,77,74]},
+ {id:'sotano',n:'Alguien respira',g:'De terror',m:'terror',b:54,ac:[[45,46,52],[44,45,51],[45,48,51],[43,44,50]],ba:'no',ti:'sawtooth',me:[69,70,63,64,57,58]},
+ {id:'lofi',n:'Lunes con lluvia',g:'Relajada',m:'relajada',b:78,ac:[[57,60,64,67],[62,65,69,72],[55,59,62,65],[60,64,67,71]],ba:'hip',ti:'triangle',me:[76,72,74,71,69,67]}
 ];
 export const MOOD={reel:'energia',comercial:'alegre',boda:'emotiva',inmob:'calma',clip:'urbana',corp:'seria',doc:'emotiva',campana:'energia'};
 const hz=m=>440*Math.pow(2,(m-69)/12),MEM=new Map();

@@ -6,7 +6,7 @@ import {aviso} from './ui.js';
 import {tr} from './idioma.js';
 import {mus} from './audio.js';
 import {pulso} from './entrada.js';
-const EM=['Alba FM','Radio Puerto','Nocturna 99','La Filmoteca','Centro AM','La Esquina FM'];
+const EM=['Alba FM','Radio Puerto','Nocturna 99','La Filmoteca','Centro AM','La Esquina FM','Frecuencia 62','Turbo 142','Radio Recuerdo','La Risa FM','Romántica 66','Estadio AM','Medianoche 54','Lluvia FM'];
 export const ES=[{id:'ciudad',n:'Ciudad FM'},...PISTAS.map((p,i)=>({id:p.id,n:EM[i],p:p.n})),{id:'tuya',n:'Tu música'},{id:'no',n:'Radio apagada'}];
 let son=null,el=null,on=false,iL=0,L=null,url=null;const lista=()=>L||(L=(()=>{try{return JSON.parse(localStorage.getItem('claqueta2_mp3')||'[]');}catch(e){return[];}})());
 // en la versión de escritorio, los botones mandan la tecla de música del teclado (la obedece Spotify o lo que esté sonando)

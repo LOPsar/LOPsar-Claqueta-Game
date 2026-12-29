@@ -10,6 +10,7 @@ import {tr} from './idioma.js';
 import * as TEL from './telefono.js';
 import * as MAP from './mapa.js';
 import {panelToma} from './estudio.js';
+import * as LI from './libre.js';
 import {DN,distrito,arena as MU_a} from './mundo.js';
 import {C} from './cielo.js';
 import {metros} from './guia.js';
@@ -26,6 +27,6 @@ let ult='';export function refresca(J){document.body.classList.toggle('sinhud',!
   const v=$('#vel');v.style.display=P.carro?'block':'none';if(P.carro)v.firstChild.textContent=Math.round(Math.abs(P.carro.v)*3.6);$('#mira').style.opacity=P.tp&&!P.apunta||P.carro?0:1;$('#dano').style.opacity=S.vida<40?(1-S.vida/40)*.8:0;
   // panel de la toma
   {const d=MAP.D.dest,e=$('#dist'),v=d&&!CAM.visor&&!panel();e.style.display=v?'block':'none';if(v)e.textContent=metros(Math.hypot(d.x-P.x,d.z-P.z));}
-  const t=H.toma()||panelToma(),z=$('#toma');if(!t){z.style.display='none';return;}z.style.display='block';const e=t.suj&&CAM.visor?evalua(t.suj,t.tt,{luz:t.luz?t.luz[0]:1}):null;const li=(ok,x)=>h('li',{class:ok?'ok':'',text:tr(x)});z.innerHTML='';z.append(h('h3',{text:t.t}),h('div',{text:tr(t.s)}));const u=h('ul');(t.req||[]).forEach(([ok,x])=>u.append(li(ok,x)));if(e){u.append(li(e.enc>.7&&!e.atras,'Encuadre'),li(e.tam>.85&&!e.atras,PLN[t.tt]||'Plano'),li(e.ex>.8,'Exposición'),li(e.fo>.75,'Foco'));if(t.luz)u.append(li(t.luz[0]>.94,'Luz'));const tp=e.tips[0]||(t.luz&&t.luz[1]);z.append(u,h('small',{text:tr(tp||(t.video?'Mantén clic izquierdo para grabar':'Dispara'))}));}else{z.append(u,h('small',{text:tr(t.ay||'Clic derecho para mirar por la cámara')}));}if(t.prog!==undefined)z.append(h('div',{class:'lin'},h('i',{style:`width:${clamp(t.prog)*100}%`})));}
+  const t=H.toma()||panelToma(),z=$('#toma');if(!t){z.style.display='none';return;}z.style.display='block';const e=t.suj&&CAM.visor?evalua(t.suj,t.tt,{luz:t.luz?t.luz[0]:1}):null;const li=(ok,x)=>h('li',{class:ok?'ok':'',text:tr(x)});z.classList.toggle('libre',!!t.libre);z.onclick=t.libre?()=>LI.menu():null;z.innerHTML='';z.append(h('h3',{text:t.t}),h('div',{text:tr(t.s)}));const u=h('ul');(t.req||[]).forEach(([ok,x])=>u.append(li(ok,x)));if(e){u.append(li(e.enc>.7&&!e.atras,'Encuadre'),li(e.tam>.85&&!e.atras,PLN[t.tt]||'Plano'),li(e.ex>.8,'Exposición'),li(e.fo>.75,'Foco'));if(t.luz)u.append(li(t.luz[0]>.94,'Luz'));const tp=e.tips[0]||(t.luz&&t.luz[1]);z.append(u,h('small',{text:tr(tp||(t.video?'Mantén clic izquierdo para grabar':'Dispara'))}));}else{z.append(u,h('small',{text:tr(t.ay||'Clic derecho para mirar por la cámara')}));}if(t.prog!==undefined)z.append(h('div',{class:'lin'},h('i',{style:`width:${clamp(t.prog)*100}%`})));}
 const panel=()=>!!(H.toma()||panelToma());
 export function prom(c){const e=$('#prom');if(!c||!c.txt||C.oculta){e.style.display='none';e.dataset.t='';return;}const k=c.txt+(c.alt||'');e.style.display='flex';e.style.top=P.carro?'86%':'';if(e.dataset.t===k)return;e.dataset.t=k;e.innerHTML='';e.ontouchstart=q=>{q.preventDefault();ev.emit('usa');};e.append(h('kbd',{text:'E'}),tr(c.txt));if(c.alt)e.append(h('kbd',{text:'F'}),h('span',{class:'alt',text:tr(c.alt)}));}
