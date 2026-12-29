@@ -6,7 +6,7 @@ const pul=new Set();export const pulso=k=>{const r=pul.has(k);pul.delete(k);retu
 // algunos navegadores meten de vez en cuando un salto enorme que la mano no hizo: se descarta
 let md=6,ms=0;function mv(x,y){const d=Math.hypot(x,y);if(d>70&&d>md*7&&ms<2){ms++;return;}ms=0;md=Math.max(3,md*.86+d*.14);M.dx+=clamp(x,-260,260);M.dy+=clamp(y,-260,260);}
 let tC=-1e9;export function iniciaEntrada(canvas){cv=canvas;
-  addEventListener('keydown',e=>{const en=e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if(en)return;if(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F1'].includes(e.code)||e.ctrlKey&&e.code==='KeyS')e.preventDefault();if(e.repeat)return;T[e.code]=true;pul.add(e.code);ev.emit('tecla',e.code,e);});
+  addEventListener('keydown',e=>{const en=e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if(en&&!(e.code==='Escape'&&!e.repeat&&(e.target.blur(),1)))return;if(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F1'].includes(e.code)||e.ctrlKey&&e.code==='KeyS')e.preventDefault();if(e.repeat)return;T[e.code]=true;pul.add(e.code);ev.emit('tecla',e.code,e);});
   addEventListener('keyup',e=>{T[e.code]=false;});addEventListener('blur',()=>{for(const k in T)T[k]=false;M.izq=M.der=false;});
   cv.addEventListener('mousedown',e=>{tC=performance.now();if(tac.on)return;if(!puede())return;if(!M.preso&&!opc.sinCaptura&&!libreMouse){captura();if(e.button===0)return;}if(e.button===0){M.izq=true;pul.add('clic');}if(e.button===2){M.der=true;pul.add('clicD');}if(opc.sinCaptura||libreMouse)M.arr=e.button===1||e.button===0;});
   addEventListener('mouseup',e=>{if(e.button===0){M.izq=false;pul.add('sueltaI');}if(e.button===2)M.der=false;M.arr=false;});cv.addEventListener('contextmenu',e=>e.preventDefault());

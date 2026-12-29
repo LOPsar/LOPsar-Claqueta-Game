@@ -1,6 +1,6 @@
 // Ventanas, avisos, diálogos y el marcador de la pantalla.
 import {$,h,ev,$$,clamp,opc} from './base.js';
-import {suelta,captura,tac} from './entrada.js';
+import {suelta,captura,tac,limpiaPulsos} from './entrada.js';
 import {tr} from './idioma.js';
 export const pila=[];export const hayVent=()=>pila.length>0||dial.on;
 export function ventana(id,tit,cont,o={}){if(!o.encima)while(pila.length)quita(pila.pop());const c=h('div',{class:'vent'+(o.ancho?' an':''),role:'dialog','aria-label':tit||id},tit!==null?h('div',{class:'cab'},h('div',{},h('h2',{text:tr(tit)}),o.sub?h('small',{text:tr(o.sub)}):null),o.fija?null:h('button',{class:'x','aria-label':tr('Cerrar'),onclick:()=>cierra()},'×')):null,cont);traduce(c);const f=h('div',{class:'fondo'+(o.lado?' lado':''),onclick:e=>{if(e.target===f&&!o.fija)cierra();}},c);const v={id,f,c,o};pila.push(v);$('#ui').append(f);suelta();document.body.classList.add('convent');ev.emit('ventana',id);const b=c.querySelector('button.pri,button:not(.x),input');b&&!tac.on&&b.focus({preventScroll:true});return v;}
@@ -22,7 +22,7 @@ export function negro(si,ms){const n=$('#negro');n.style.transitionDuration=(ms|
 export async function corte(f){await negro(1);await f();await new Promise(r=>setTimeout(r,120));await negro(0);}
 export const ICO={cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',gim:'<path d="M12 21v-8M8 21h8"/><rect x="6" y="4" width="12" height="7" rx="1.5"/><circle cx="12" cy="7.5" r="1.8"/>',dron:'<rect x="9" y="10" width="6" height="4" rx="1"/><path d="M9 11 5 8M15 11l4-3M9 13l-4 3M15 13l4 3M2.500 8h5M16.500 8h5M2.500 16h5M16.500 16h5"/>',pis:'<path d="M3 8h17v4h-8l-1 3H9l-1 5H4l1-8H3z"/>',rev:'<path d="M3 9h18v3h-9v3H9l-1 5H4l1-8H3z"/><circle cx="10" cy="10.500" r="1.200"/>'};
 export const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-ev.on('tecla',k=>{if(!dial.on||pila.length)return;const m=/^(?:Digit|Numpad)(\d)$/.exec(k);if(m&&dial.ops[m[1]-1])dial.ops[m[1]-1][1]();else if(k==='Escape'&&dial.ops.length)dial.ops[dial.ops.length-1][1]();});
+ev.on('tecla',k=>{if(pila.length){const v=arribaV();if(!v.o.fija&&(k==='Escape'||{inv:'KeyI',inventario:'KeyI',mapa:'KeyM',pausa:'KeyP'}[v.id]===k)){cierra();limpiaPulsos();}return;}if(!dial.on)return;const m=/^(?:Digit|Numpad)(\d)$/.exec(k);if(m&&dial.ops[m[1]-1]){dial.ops[m[1]-1][1]();limpiaPulsos();}else if(k==='Escape'&&dial.ops.length){dial.ops[dial.ops.length-1][1]();limpiaPulsos();}});
 // en inglés, lo que se vuelve a dibujar dentro de una ventana o de la mesa se traduce solo
 const ojoT=new MutationObserver(L=>{if(opc.idioma==='es')return;for(const m of L)for(const n of m.addedNodes){if(n.nodeType===1)traduce(n);else if(n.nodeType===3&&n.nodeValue.trim()){const k=n.nodeValue.trim(),r=tr(k);if(r!==k)n.nodeValue=n.nodeValue.replace(k,r);}}});
 for(const q of['#ui','#dial'])document.querySelector(q)&&ojoT.observe(document.querySelector(q),{childList:true,subtree:true});

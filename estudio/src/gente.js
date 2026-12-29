@@ -80,6 +80,7 @@ export class Persona{
   tick(dt,cam){
     const g=this.g;if(cam){esf.center.copy(g.position);esf.center.y+=.9;esf.radius=1.4;const d=cam.position.distanceTo(esf.center);this.dc=d;const ve=cam.fr?cam.fr.intersectsSphere(esf):true;g.visible=(ve||d<6)&&d<(this.lejos||140);
       this.nivel(d,cam);this.acu+=dt;const cad=!g.visible?.25:d>60?.12:d>28?.05:0;if(this.acu<cad){return;}dt=this.acu;this.acu=0;}
+    if(this!==Persona.jug&&(Persona.cab||1)!==(this._cb||1)){this._cb=Persona.cab||1;this.h.head.scale.setScalar(this._cb);}
     this.tc+=dt*this.vel;const cerca=(this.dc??99)<16&&g.visible;
     // quieto no es congelado: cada tanto cambia el peso, mira a otro lado y respira
     if(this.loop&&QUI[this.cl]&&!this.up&&!this.fijo){this.tv=(this.tv??4)-dt;if(this.tv<0){this.tv=6+Math.random()*10;if(this.fd<=0){this.pre=this.pose.slice();this.fd=this.ft=.95;const L=QUI[this.cl];this.cv=this.cv?null:L[Math.random()*L.length|0];this.tc=Math.random()*2;}}}

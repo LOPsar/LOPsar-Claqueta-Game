@@ -43,7 +43,7 @@ export async function arranca(){leeOpc();await cargaIdioma();document.documentEl
   (async()=>{for(const i of TODOS)try{await plantilla(i);if(!['aurelio','lola','vega','chepe','flaco','lucia','novia','tito'].includes(i)&&!MU.VARIOS.includes(i)&&i!==S.look.id)MU.VARIOS.push(i);}catch(e){}})();}
 // ---------- tiempo del juego: 1 minuto por segundo
 let ultimo=0,tG=0;function reloj(dt){if(hayVent()||J.pausa||J.cine||HUD.telAb()&&0)return;const a=S.min;S.min+=dt*J.vel;S.fat=clamp(S.fat+dt*.032*(P.corre?2.2:1),0,100);if(S.beb>0)S.beb=Math.max(0,S.beb-dt*.16);if(S.vida<100&&!P.herido)S.vida=Math.min(100,S.vida+dt*.25);if(a<CIERRA&&S.min>=CIERRA&&S.abierto)ES.cierraE();if(S.min>=1440){S.min-=1440;MOD.nuevoDia();}ev.emit('minuto',dt);tG+=dt;if(tG>25){tG=0;posicion();guarda();}}
-export function posicion(){S.pos={x:+P.x.toFixed(2),z:+P.z.toFixed(2),y:+P.y.toFixed(2),yaw:+P.yaw.toFixed(2)};if(P.carro&&P.carro.prop){const c=P.carro;Object.assign(c.a,{x:c.x,y:c.y,z:c.z,r:c.h});}}
+export function posicion(){if(MU.arena())return;S.pos={x:+P.x.toFixed(2),z:+P.z.toFixed(2),y:+P.y.toFixed(2),yaw:+P.yaw.toFixed(2)};if(P.carro&&P.carro.prop){const c=P.carro;Object.assign(c.a,{x:c.x,y:c.y,z:c.z,r:c.h});}}
 // ---------- clima
 let cl={t:60,n:.25,l:0};export const clima=cl;function tiempo(dt){cl.t-=dt;if(cl.t<=0){const r=Math.random(),tarde=S.min>780&&S.min<1080;cl.l=tarde&&r<.3?rnd(.5,1):0;cl.n=cl.l?1:pick([.1,.2,.3,.45,.7]);cl.t=cl.l?rnd(60,130):rnd(90,240);}C.nublado=lerp(C.nublado,cl.n,dt*.12);C.lluvia=lerp(C.lluvia,HUD.H.lluvia||(cl.n>.9&&C.nublado>.8?cl.l:0),dt*(HUD.H.lluvia?.6:.25));if(HUD.H.lluvia)C.nublado=lerp(C.nublado,1,dt*.8);C.mojado=clamp(C.mojado+(C.lluvia>.1?dt*.05:-dt*.012),C.noche>.6?.35:0,1);}
 // ---------- interactuar

@@ -1,0 +1,10 @@
+p=va('paloma',600);AUTO=False;ini('paloma');print('a',flush=True);opc1();print('b',flush=True);print(js("!!mRA._r.A"));pg.wait_for_timeout(1500);print(js("!!mRA._r.A.a"),errs[:3],flush=True)
+pg.evaluate("J.sinPinta=true;J.paso(.05,performance.now());0");print('c',errs[:3],flush=True)
+print(js("JSON.stringify([mRA._r.A.a.x,mRA._r.A.n,mRA._r.A.v])"),flush=True)
+sim(.4);print('d',flush=True)
+js("(()=>{const a=mRA._r.A.a;mP.teleporta(a.x+3,a.z+2.6,Math.atan2(3,2.6));mP.P.pitch=-.35})();0");print('e',flush=True);sim(.2);print('f',flush=True)
+pg.evaluate("J.paso(.03,performance.now());0");print('g',errs[:4],flush=True);sh('pal');print('h',flush=True)
+for i in range(9):
+    js("(()=>{const a=mRA._r.A.a;mP.teleporta(a.x+1,a.z+1)})();0");sim(.3);print(i,flush=True)
+    if i==1:sh('vuela')
+    esperaq("!mRA._r.A.v",20,.2)

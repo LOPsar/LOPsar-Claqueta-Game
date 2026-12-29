@@ -1,0 +1,2 @@
+p=va('platillo',1300);esperaq("!!mRA._r.A",30);sim(9);js("mP.P.pitch=.55;0");js("(()=>{const A=mRA._r.A,g=A.ob[0].position;mP.P.yaw=Math.atan2(mP.P.x-g.x,mP.P.z-g.z);const d=Math.hypot(mP.P.x-g.x,mP.P.z-g.z);mP.P.pitch=Math.atan2(g.y-mP.P.y-1.6,d)-.12})();0");sim(.2);sh('nave');st()
+js("(()=>{const A=mRA._r.A,g=A.ob[0].position;const d=Math.hypot(mP.P.x-g.x,mP.P.z-g.z);mP.P.pitch=Math.atan2(g.y-mP.P.y-1.6,d)})();0");sim(.1);print(js("mRA.fotoR('x')"));sim(3.4);sh('sube');esperaq("!mRA._r.A",40);sim(2);sh('fin');st()

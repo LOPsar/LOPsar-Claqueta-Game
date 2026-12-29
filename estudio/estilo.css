@@ -105,3 +105,14 @@ body.convent #guia,body.convent #dist{display:none!important}
 @media(prefers-reduced-motion:reduce){.mMs.sal{animation:none}.fic{transition:none}}
 
 #ojo{position:absolute;left:50%;top:74px;transform:translateX(-50%);display:none;text-align:center;min-width:180px}#ojo b{display:block;font:400 22px var(--ser);margin-bottom:5px}#ojo i{display:block;height:5px;border-radius:3px;background:rgba(20,18,16,.6);overflow:hidden}#ojo u{display:block;height:100%;background:var(--hue);width:0}#ojo.mal u{background:var(--rec)}@media(max-height:520px){#ojo{top:52px}#ojo b{font-size:17px}}
+
+/* ventanas: el botón de abajo siempre a la vista y sin cosas encima */
+.vent>.bot:last-child{position:sticky;bottom:-26px;margin-bottom:-26px;padding:12px 0 20px;background:linear-gradient(transparent,var(--car2) 30%);z-index:2}.vent.ed>.bot:last-child,.vent.pc>.bot:last-child{position:static;margin:0;padding:0}
+@media(max-height:520px){.vent>.bot:last-child{bottom:-18px;margin-bottom:-18px;padding:10px 0 12px}}
+body.convent #mapa,body.convent #zona{display:none!important}
+#prom .alt{margin-left:2px}.tactil #prom .alt{border-left:1px solid rgba(255,255,255,.35);padding-left:11px;margin-left:3px}
+.mpZ{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}.mpZ button{width:46px;height:46px;padding:0;font-size:24px}
+.tactil #toma{right:auto;left:50%;transform:translateX(-50%);width:250px;top:6px}.tactil #avis{top:92px}
+#ojo.rara{top:16px}
+.telV{display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;min-height:36px;font:600 14px var(--san);color:var(--gri)}
+.pau{display:flex;flex-direction:column;gap:7px}@media(max-height:520px){.pau{display:grid;grid-template-columns:1fr 1fr}}
