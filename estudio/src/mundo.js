@@ -2,7 +2,7 @@
 import {HECHOS,CAJAS} from './hechos.js';
 import {liviana,MOVIL,REC} from './base.js';
 import {THREE,azar,clamp,lerp,suave,fbm,ruido,ev} from './base.js';
-import {Taller,U,matMundo,matHojas,matVidrio,CAPA} from './taller.js';
+import {Taller,U,matMundo,matHojas,matVidrio,CAPA,SUELOS} from './taller.js';
 import {edificio,casa,nave,mata,PAL} from './obra.js';
 import {TL,banca,fuente} from './lugares.js';
 import {UNICOS} from './unicos.js';
@@ -117,7 +117,7 @@ function* construye(k,cal){const[i,j]=k.split(',').map(Number),s=supDe(i,j),d=di
     T.auto=(x,z,r,t,col)=>{const q=T.w(x,z);const a={x:q[0],y:T.oy,z:q[1],r:T.rot()+r,t,col,fijo:1};estacionados.add(a);c.ext.push([estacionados,a]);};T.camion=1;
     T.agua=(x,y,z,ww,dd,o)=>{const q=T.w(x,z),v=Math.abs(T.c)>.5;const a={x:q[0],y:T.oy+y,z:q[1],w:v?ww:dd,d:v?dd:ww,o};aguas.push(a);c.ext.push([aguas,a]);};T.humo=(x,y,z,e=1)=>{const q=T.w(x,z),a={x:q[0],y:T.oy+y,z:q[1],e};humos.push(a);c.ext.push([humos,a]);};T.fuego=(x,y,z)=>{const q=T.w(x,z),a={x:q[0],y:T.oy+y,z:q[1]};fuegos.push(a);c.ext.push([fuegos,a]);};T.rueda3d=(x,y,z,r)=>{const q=T.w(x,z),a={x:q[0],y:T.oy+y,z:q[1],r,rot:T.rot()};ruedas.push(a);c.ext.push([ruedas,a]);};T.cascada=(x,y,z,ww,hh)=>{const q=T.w(x,z),a={x:q[0],y:T.oy+y,z:q[1],w:ww,h:hh,rot:T.rot()};cascadas.push(a);c.ext.push([cascadas,a]);};T.faro=(x,y,z)=>{const q=T.w(x,z),a={x:q[0],y:T.oy+y,z:q[1]};farosM.push(a);c.ext.push([farosM,a]);};
     T.dentro=(x,z,ww,dd,hh)=>{const q=T.w(x,z),v=Math.abs(T.c)>.5,W=v?ww:dd,D=v?dd:ww;const a={x0:q[0]-W/2,x1:q[0]+W/2,z0:q[1]-D/2,z1:q[1]+D/2,y0:T.oy-.5,y1:T.oy+hh+.1,L:T.lote};zonasIn.add(a);c.ext.push([zonasIn,a]);};return T;};
-  const cierra=T=>{const g=T.malla();[...g.children].forEach(m=>c.g.add(m));T.col.forEach(b=>{choque(b);c.col.push(b);});T.pr.forEach(q=>ponProp(c,q));T.lu.forEach(l=>{luces.push(l);c.luz.push(l);});T.act.forEach(a=>{acciones.add(a);c.act.push(a);});if(T.ho.length)c.g.add(matas(T.ho));};
+  const cierra=T=>{const g=T.malla();if(T.su.length){const u=c.g.userData;u.su=(u.su||[]).concat(T.su);T.su=[];SUELOS.add(c.g);}[...g.children].forEach(m=>c.g.add(m));T.col.forEach(b=>{choque(b);c.col.push(b);});T.pr.forEach(q=>ponProp(c,q));T.lu.forEach(l=>{luces.push(l);c.luz.push(l);});T.act.forEach(a=>{acciones.add(a);c.act.push(a);});if(T.ho.length)c.g.add(matas(T.ho));};
   // suelo y calles
   let T=nuevo(i*7+j*13+1);const pl=plano(x0,x0+w,z0),nx=pl?1:Math.round(w/8),nz=pl?1:Math.round(p/8);
   const malla=(ax,az,bx,bz,dy,o,n1,n2)=>{for(let a=0;a<n1;a++)for(let b=0;b<n2;b++){const u0=lerp(ax,bx,a/n1),u1=lerp(ax,bx,(a+1)/n1),v0=lerp(az,bz,b/n2),v1=lerp(az,bz,(b+1)/n2),y=(x,z)=>(pl?0:alt(x,z))+dy;T.quad([u0,y(u0,v1),v1],[u1,y(u1,v1),v1],[u1,y(u1,v0),v0],[u0,y(u0,v0),v0],o);}};

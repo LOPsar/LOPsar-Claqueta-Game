@@ -54,6 +54,7 @@ const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),v1=new THREE.Vector3()
 function muestra(nom,t,out,loop){const c=CLIPS[nom];if(!c)return 0;const[o,F,D]=c;let f=loop?((t%D+D)%D)/D*(F-1):Math.min(t/D,1)*(F-1);const i=Math.min(F-2,f|0),k=f-i,a=o+i*71,b=a+71;for(let j=0;j<71;j++)out[j]=(AB[a+j]*(1-k)+AB[b+j]*k)/32767;return D;}
 const buf=new Float32Array(71),rel=new Float32Array(71),frs=new THREE.Frustum(),esf=new THREE.Sphere();
 let N=0;
+let CEL=null;const QUI={parado:['parado3','quieto2','parado2'],parado2:['parado','quieto2'],parado3:['parado','quieto'],quieto:['quieto2','parado3'],quieto2:['quieto','parado'],escucha:['parado3','quieto2']};
 export class Persona{
   constructor(t,id,o={}){this.id=id;this.t=t;this.n=N++;const g=this.g=new THREE.Group();g.name='persona_'+id;this.b=t.hue.map((b,i)=>{const q=new THREE.Bone();q.name=HUE[i];q.position.copy(t.pos[i]);return q;});
     const PA=[-1,0,1,2,3,2,5,6,0,8,9,2,11,12,0,14,15];PA.forEach((p,i)=>(p<0?g:this.b[p]).add(this.b[i]));this.h=Object.fromEntries(HUE.map((n,i)=>[n,this.b[i]]));
@@ -62,7 +63,7 @@ export class Persona{
     this.L1=mk(t.g1,t.i1);this.L2=mk(t.g2,t.i2);this.L1.visible=false;this.hi=null;this.esc=o.esc||1;g.scale.setScalar(this.esc);this.alto=t.alto*this.esc;
     this.pose=new Float32Array(71);this.pre=null;this.cl='quieto';this.tc=Math.random()*3;this.vel=1;this.loop=true;this.fd=0;this.ft=0;this.up=null;this.look=null;this.ly=0;this.lp=0;this.ges={puL:.22,puR:.22,boca:0,parpadeo:0,sonrisa:.12,sorpresa:0,enojo:0,o:0};this.gt={puL:.22,puR:.22,sonrisa:.12,sorpresa:0,enojo:0};this.prx=2+Math.random()*3;this.hab=0;this.acu=0;this.det=0;this.post=null;muestra(this.cl,this.tc,this.pose,true);this.aplica();}
   get p(){return this.g.position;}
-  pon(cl,o={}){if(this.cl===cl&&this.loop&&!o.de0)return this.vel=o.vel??this.vel,this;if(!CLIPS[cl]){console.warn('clip',cl);return this;}this.pre=this.pose.slice();this.fd=this.ft=o.fade??.28;this.cl=cl;this.tc=o.t??(o.loop===false?0:Math.random()*CLIPS[cl][2]);this.vel=o.vel??1;this.loop=o.loop!==false;this.fin=o.fin||null;return this;}
+  pon(cl,o={}){if(this.cl===cl&&this.loop&&!o.de0)return this.vel=o.vel??this.vel,this;this.cv=null;this.tv=5+Math.random()*9;if(!CLIPS[cl]){console.warn('clip',cl);return this;}this.pre=this.pose.slice();this.fd=this.ft=o.fade??.28;this.cl=cl;this.tc=o.t??(o.loop===false?0:Math.random()*CLIPS[cl][2]);this.vel=o.vel??1;this.loop=o.loop!==false;this.fin=o.fin||null;return this;}
   una(cl,o={}){return this.pon(cl,{...o,loop:false,de0:true});}          // una sola vez y avisa al terminar
   arriba(cl,o={}){if(!cl){if(this.up)this.up.sale=.3;return this;}if(this.up&&this.up.cl===cl&&!this.up.sale)return this;this.up={cl,t:o.t??0,w:0,loop:o.loop!==false,vel:o.vel??1,fin:o.fin,k:o.k??1};return this;}
   mira(v){this.look=v;return this;}
@@ -79,17 +80,23 @@ export class Persona{
   tick(dt,cam){
     const g=this.g;if(cam){esf.center.copy(g.position);esf.center.y+=.9;esf.radius=1.4;const d=cam.position.distanceTo(esf.center);this.dc=d;const ve=cam.fr?cam.fr.intersectsSphere(esf):true;g.visible=(ve||d<6)&&d<(this.lejos||140);
       this.nivel(d,cam);this.acu+=dt;const cad=!g.visible?.25:d>60?.12:d>28?.05:0;if(this.acu<cad){return;}dt=this.acu;this.acu=0;}
-    this.tc+=dt*this.vel;const D=muestra(this.cl,this.tc,this.pose,this.loop);if(this.cl==='camina'||this.cl==='camina3'||this.cl==='trota')this.brazos();
+    this.tc+=dt*this.vel;const cerca=(this.dc??99)<16&&g.visible;
+    // quieto no es congelado: cada tanto cambia el peso, mira a otro lado y respira
+    if(this.loop&&QUI[this.cl]&&!this.up&&!this.fijo){this.tv=(this.tv??4)-dt;if(this.tv<0){this.tv=6+Math.random()*10;if(this.fd<=0){this.pre=this.pose.slice();this.fd=this.ft=.95;const L=QUI[this.cl];this.cv=this.cv?null:L[Math.random()*L.length|0];this.tc=Math.random()*2;}}}
+    const D=muestra(this.cv||this.cl,this.tc,this.pose,this.loop);if(this.cl==='camina'||this.cl==='camina3'||this.cl==='trota')this.brazos();
     if(this.fd>0){this.fd-=dt;let k=Math.max(0,this.fd/this.ft);k=k*k*(3-2*k);const a=this.pose,b=this.pre;for(let i=0;i<68;i+=4){const s=(a[i]*b[i]+a[i+1]*b[i+1]+a[i+2]*b[i+2]+a[i+3]*b[i+3])<0?-1:1;for(let j=0;j<4;j++)a[i+j]=a[i+j]*(1-k)+b[i+j]*k*s;}for(let i=68;i<71;i++)a[i]=a[i]*(1-k)+b[i]*k;}
     if(!this.loop&&this.tc>=D&&this.fin){const f=this.fin;this.fin=null;f(this);}
     const u=this.up;if(u){u.t+=dt*u.vel;const Du=muestra(u.cl,u.t,buf,u.loop);if(!u.loop&&u.t>Du-.25&&!u.sale){u.sale=.25;u.fin&&u.fin(this);}if(u.sale!=null&&u.sale!==undefined&&u.sale>0||u.sale===0){u.sale-=dt;u.w=Math.max(0,Math.min(u.w,u.sale/.25));if(u.sale<=0)this.up=null;}else u.w=Math.min(1,u.w+dt*4.5);
       const a=this.pose,k=u.w*u.k;for(const i of ARR){const q=i*4,s=(a[q]*buf[q]+a[q+1]*buf[q+1]+a[q+2]*buf[q+2]+a[q+3]*buf[q+3])<0?-1:1;for(let j=0;j<4;j++)a[q+j]=a[q+j]*(1-k)+buf[q+j]*k*s;}}
     this.aplica();
+    if(cerca&&this.loop){const r=performance.now()/1000*(this.cl==='corre'||this.cl==='trota'?2.6:1.45)+this.n;this.giraMundo(1,0,Math.sin(r)*.011);this.giraMundo(2,0,-Math.sin(r+.4)*.014);}
     // mirada
-    let ty=0,tp=0;if(this.look){const L=this.look.isVector3?this.look:this.look.position||this.look;v1.copy(L).sub(g.position);v1.y-=this.alto*.92-(/sentad|escribe|maneja/.test(this.cl)?.42:0);const yaw=Math.atan2(v1.x,v1.z)-g.rotation.y;ty=Math.atan2(Math.sin(yaw),Math.cos(yaw));tp=-Math.atan2(v1.y,Math.hypot(v1.x,v1.z));if(Math.abs(ty)>1.75){ty=0;tp=0;}ty=Math.max(-1.15,Math.min(1.15,ty));tp=Math.max(-.5,Math.min(.5,tp));}
+    let ty=0,tp=0;if(!this.look&&cerca&&!this.sinOjo&&!this.post&&/^(parado|quieto|camina|escucha|sentado|brazos)/.test(this.cl)){this.tg0=(this.tg0??Math.random()*4)-dt;if(this.tg0<0){this.tg0=1.4+Math.random()*4.5;const q=Math.random();this.gy=q<.42?0:(Math.random()-.5)*1.5;this.gp=q<.42?0:(Math.random()-.4)*.28;}ty=this.gy||0;tp=this.gp||0;}if(this.look){const L=this.look.isVector3?this.look:this.look.position||this.look;v1.copy(L).sub(g.position);v1.y-=this.alto*.92-(/sentad|escribe|maneja/.test(this.cl)?.42:0);const yaw=Math.atan2(v1.x,v1.z)-g.rotation.y;ty=Math.atan2(Math.sin(yaw),Math.cos(yaw));tp=-Math.atan2(v1.y,Math.hypot(v1.x,v1.z));if(Math.abs(ty)>1.75){ty=0;tp=0;}ty=Math.max(-1.15,Math.min(1.15,ty));tp=Math.max(-.5,Math.min(.5,tp));}
     const k=Math.min(1,dt*5);this.ly+=(ty-this.ly)*k;this.lp+=(tp-this.lp)*k;
     if(Math.abs(this.ly)+Math.abs(this.lp)>.01){this.giraMundo(3,this.ly*.35,this.lp*.3);this.giraMundo(4,this.ly*.6,this.lp*.65);}
     if(this.post)this.post(this,dt);
+    // el teléfono en la mano de quien escribe o llama
+    {const q=/^(textea|telefono)$/.test(this.cl)&&this.hi&&this.hi[0].visible;if(q&&!this.tel){const m=this.hi.find(q=>q.userData.ejR);if(m){const[a,n]=m.userData.ejR,T=new THREE.Group();if(!CEL){CEL=new THREE.Mesh(new THREE.BoxGeometry(.072,.008,.148),new THREE.MeshStandardMaterial({color:0x111214,roughness:.35}));CEL.castShadow=true;const s=new THREE.Mesh(new THREE.PlaneGeometry(.064,.136).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x0a0d12,emissive:0x8fb4d8,emissiveIntensity:.55,roughness:.15}));s.position.y=.0045;CEL.add(s);}T.add(CEL.clone());const x=new THREE.Vector3().crossVectors(n,a).normalize();T.matrix.makeBasis(x,n,new THREE.Vector3().crossVectors(x,n));T.matrix.setPosition(a.clone().multiplyScalar(.088).addScaledVector(n,.026));T.matrixAutoUpdate=false;T.scale.setScalar(1);this.h.wrR.add(T);this.tel=T;}}else if(this.tel&&!q){this.h.wrR.remove(this.tel);this.tel=null;}if(this.tel){this.gt.puR=.5;this.gPu=performance.now();}}
     // cara
     if(this.hi&&this.hi[0].visible){const e=this.ges;this.prx-=dt;if(this.prx<0)this.prx=2.2+Math.random()*3.6;e.parpadeo=this.prx<.16?Math.sin(this.prx/.16*Math.PI):0;if(performance.now()-(this.gPu||0)>200)this.gt.puL=this.gt.puR=.36;for(const n of['sonrisa','sorpresa','enojo','puL','puR'])e[n]+=(this.gt[n]-e[n])*Math.min(1,dt*6);
       let b=0,o=0;if(this.hab>0){this.hab-=dt;const t=performance.now()/1000+this.n;b=Math.max(0,.3+.4*Math.sin(t*17)*Math.sin(t*6.1)+.25*Math.sin(t*11.3));o=Math.max(0,Math.sin(t*7.7+1))*.35;}e.boca+=(b-e.boca)*Math.min(1,dt*18);e.o+=(o-e.o)*Math.min(1,dt*14);
