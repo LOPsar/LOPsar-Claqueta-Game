@@ -26,7 +26,7 @@ function arma(l){const R=azar(Math.abs(Math.round(l.x*7+l.z*13))+S.dia*31),N=Mat
 function pone(o){const p=personaYa(o.id,{esc:rnd(.97,1.04)});if(!p){plantilla(o.id);return;}p.mat.userData.u.uRopa.value.set(pick(ROPA));p.g.position.set(o.X,o.Y,o.Z);p.g.rotation.y=o.r;p.pon(o.cl,{fade:0});if(o.cl!=='textea'&&o.cl!=='telefono')p.gesto({sonrisa:.45});MU.escena.add(p.g);o.per=p;if(o.gui)o.obj=daGuitarra(p);}
 const quita=g=>g.p.forEach(o=>{if(o.per){o.obj&&o.per.g.remove(o.obj);o.per.quita();o.per=null;}});
 export const cerca=()=>[...G.values()].flatMap(g=>g.p.filter(o=>o.per).map(o=>({x:o.X,z:o.Z})));
-export function tickVida(dt,cam){t-=dt;if(t<=0){t=.5;const rs=TR.RS&&!TR.RS.fin?TR.RS.L:null,mala=C.lluvia>.35||S.min>1380||S.min<330;
+export function tickVida(dt,cam){t-=dt;if(t<=0){t=.5;const rs=TR.RS&&!TR.RS.fin?TR.RS.L0||TR.RS.L:null,mala=C.lluvia>.35||S.min>1380||S.min<330;
    for(const[k,g]of G){const d=Math.hypot(g.l.x-jug.x,g.l.z-jug.z);if(d>78||g.l===rs||mala||g.dia!==S.dia||window.J.cine){quita(g);G.delete(k);}}
    if(!mala&&!window.J.cine&&opc.cal>=0)for(const l of MU.LUGARES){if(!TI[l.tipo]||G.has(l.id)||l===rs||G.size>2)continue;const d=Math.hypot(l.x-jug.x,l.z-jug.z);if(d<62){const g=arma(l);g.dia=S.dia;G.set(l.id,g);}}
    for(const g of G.values()){const o=g.p.find(o=>!o.per&&Math.hypot(o.X-jug.x,o.Z-jug.z)>(g.vio?5:0));if(o)pone(o);}}

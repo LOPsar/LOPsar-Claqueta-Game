@@ -1,0 +1,2 @@
+js("Object.assign(mE.S.gear,{camara:2,lentes:1,audio:1,gimbal:1,luces:2});mE.S.cash=6000;mE.S.xp=900;mE.S.story=2;mE.S.storyI=2;mE.S.stats.served=5;mE.S.hot=['cam','gim','mic',null,null,null,null,null,null];mE.S.min=560;mE.S.look.n='Tati Mora';mE.S.leads=[];for(let i=0;i<6;i++)mTR.generaLeads(3);0")
+js("mE.guarda();0");open('/home/claude/jug/save.json','w').write(js("localStorage.getItem('claqueta2')"))

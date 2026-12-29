@@ -1,11 +1,11 @@
 // Ventanas, avisos, diálogos y el marcador de la pantalla.
 import {$,h,ev,$$,clamp,opc} from './base.js';
-import {suelta,captura,tac,limpiaPulsos} from './entrada.js';
+import {suelta,captura,tac,limpiaPulsos,M} from './entrada.js';
 import {tr} from './idioma.js';
 export const pila=[];export const hayVent=()=>pila.length>0||dial.on;
 export function ventana(id,tit,cont,o={}){if(!o.encima)while(pila.length)quita(pila.pop());const c=h('div',{class:'vent'+(o.ancho?' an':''),role:'dialog','aria-label':tit||id},tit!==null?h('div',{class:'cab'},h('div',{},h('h2',{text:tr(tit)}),o.sub?h('small',{text:tr(o.sub)}):null),o.fija?null:h('button',{class:'x','aria-label':tr('Cerrar'),onclick:()=>cierra()},'×')):null,cont);traduce(c);const f=h('div',{class:'fondo'+(o.lado?' lado':''),onclick:e=>{if(e.target===f&&!o.fija)cierra();}},c);const v={id,f,c,o};pila.push(v);$('#ui').append(f);suelta();document.body.classList.add('convent');ev.emit('ventana',id);const b=c.querySelector('button.pri,button:not(.x),input');b&&!tac.on&&b.focus({preventScroll:true});return v;}
 const quita=v=>{v.f.remove();v.o.alCerrar&&v.o.alCerrar();};
-export function cierra(todo){if(!pila.length)return;if(todo)while(pila.length)quita(pila.pop());else quita(pila.pop());if(!pila.length){document.body.classList.remove('convent');if(!dial.on)setTimeout(()=>{if(!hayVent())captura();},40);ev.emit('cerrada');}}
+export function cierra(todo){if(!pila.length)return;if(todo)while(pila.length)quita(pila.pop());else quita(pila.pop());if(!pila.length){M.x=M.y=.5;document.body.classList.remove('convent');if(!dial.on)setTimeout(()=>{if(!hayVent())captura();},40);ev.emit('cerrada');}}
 export const arribaV=()=>pila[pila.length-1];
 export function fila(t,s,...b){return h('div',{class:'fila'},h('div',{class:'tx'},h('b',{text:t}),s?h('small',{text:s}):null),b);}
 export const bt=(t,f,c,d)=>h('button',{class:c||'',onclick:f,disabled:d},t);export const bot=(...b)=>h('div',{class:'bot'},b);
