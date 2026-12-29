@@ -10,7 +10,7 @@ const comun={
   goma:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),
   cromo:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.2,metalness:.95,envMapIntensity:1.25}),
   placa:new THREE.MeshStandardMaterial({color:0xe4e6df,roughness:.5}),
-  pantalla:new THREE.MeshStandardMaterial({color:0x05080c,emissive:0x3a6ea8,emissiveIntensity:.5,roughness:.3}),
+  pantalla:new THREE.MeshStandardMaterial({color:0x05080c,emissive:0x3a6ea8,emissiveIntensity:.03,roughness:.3}),
   letrero:new THREE.MeshStandardMaterial({color:0x100800,emissive:0xff9a2a,emissiveIntensity:1.6})};
 export const matFaro=[0,1].map(()=>new THREE.MeshPhysicalMaterial({color:0xdfe6ea,roughness:.06,metalness:.35,clearcoat:1,clearcoatRoughness:.03,emissive:0xfff0d2,emissiveIntensity:0,envMapIntensity:1.4}));   // apagado / encendido
 export const matStop=[0,1].map(()=>new THREE.MeshPhysicalMaterial({color:0x8e0b0b,roughness:.12,clearcoat:1,clearcoatRoughness:.04,emissive:0xff1408,emissiveIntensity:0}));
