@@ -1143,8 +1143,8 @@
 "Necesita al menos:": "Needs at least:",
 "a. m.": "a.m.",
 "p. m.": "p.m.",
-"tomas": "shots",
-"toma": "shot",
+"tomas": "takes",
+"toma": "take",
 "fotos": "photos",
 "foto": "photo",
 "al día": "a day",
@@ -3115,5 +3115,10 @@
 "Después de elegirlo vas tú al punto de llegada y lo marcas. Al cortar, el actor vuelve a su lugar.": "After choosing it, you walk to the end point and mark it. When you cut, the actor goes back.",
 "Color de la ropa": "Clothing color",
 "Su ropa de siempre": "Their usual clothes",
-"vista": "view"
+"vista": "view",
+"¿Cómo va la mañana? Acordate: primero la persona, después el foco.": "How's the morning going? Remember: the person first, then the focus.",
+"¿Cómo va la tarde? Acordate: primero la persona, después el foco.": "How's the afternoon going? Remember: the person first, then the focus.",
+"¿Trabajando a esta hora? Acordate: primero la persona, después el foco.": "Working at this hour? Remember: the person first, then the focus.",
+"Retomas donde quedaste: ya tienes": "Picking up where you left off: you already have",
+"Está de espaldas: da la vuelta para verle la cara": "They're facing away: walk around to see their face"
 }

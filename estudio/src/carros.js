@@ -41,7 +41,7 @@ const ml={};
 function matLejos(col){return ml[col]||(ml[col]=(()=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.2,envMapIntensity:1.1});m.userData.c={value:new THREE.Color(col)};m.onBeforeCompile=s=>{s.uniforms.uPint=m.userData.c;s.fragmentShader='uniform vec3 uPint;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=mix(vColor.rgb,uPint,step(.5,vColor.a));diffuseColor.a=1.;');};m.customProgramCacheKey=()=>'lejos';return m;})());}
 const matOsc=new THREE.MeshStandardMaterial({color:0x17181a,roughness:.85});
 export class Carro{
-  constructor(tipo,col=0xffffff,o={}){this.tipo=tipo;this.f=FICHAS[tipo];const t=T[tipo],g=this.g=new THREE.Group();this.col=col;this.det=new THREE.Group();g.add(this.det);this.enc=0;
+  constructor(tipo,col=0xffffff,o={}){if(!T[tipo])tipo='sedan';this.tipo=tipo;this.f=FICHAS[tipo];const t=T[tipo],g=this.g=new THREE.Group();this.col=col;this.det=new THREE.Group();g.add(this.det);this.enc=0;
     const mat=n=>n==='pintura'?pintura(col,o.mate,o.met):n==='faro'?matFaro[0]:n==='stop'?matStop[0]:n==='caja'?(o.caja||pintura(0xe8e6e0,.6,0)):comun[n]||comun.detalle;
     const arma=(L,par)=>L.map(p=>{const m=new THREE.Mesh(p.geo,p.osc?matOsc:mat(p.m));m.castShadow=p.m==='pintura'||p.m==='goma'||p.m==='caja';m.receiveShadow=p.m!=='vidrio';m.userData.m=p.m;if(p.m==='vidrio')m.renderOrder=3;par.add(m);return m;});
     this.pz=arma(t.cuerpo,this.det);this.ru=[];

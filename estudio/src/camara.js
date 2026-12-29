@@ -35,13 +35,14 @@ export function evalua(s,tipo='foto',o={}){const q=mide(s),per=!!s.per,t=[],tol=
   const c=tipo==='gen'||tipo==='aereo'?q.m:q.c,as=cam.aspect/1.5;const x=c.x*as;const cand=[[0,tipo==='cerrado'?.12:0],[-.333,.2],[.333,.2],[0,.25]];let e=9;for(const[a,b]of cand)e=Math.min(e,Math.hypot(x-a,(c.y-b)*.9));enc=e<tol*.45?1:clamp(1-(e-tol*.45)/(tol*1.25));if(enc<.6){const dx=x,dy=c.y;t.push(Math.abs(dx)>Math.abs(dy)?(dx>0?'Gira a la derecha':'Gira a la izquierda'):(dy>0?'Sube la cámara':'Baja la cámara'));}
   // obstáculos
   v2.set(s.p.x,s.p.y+q.H*(per?.85:.55),s.p.z);v3.copy(v2).sub(cam.position);const D=v3.length();v3.normalize();let tapa=1;const libreD=rayo(cam.position,v3,D);if(libreD<D-(s.r||.3)-(per?.6:1.3)){tapa=.25;t.push('Algo tapa al sujeto: muévete');}
+  let esp=1;if(per&&s.per.g&&['med','cerrado','dial'].includes(tipo)){const r=s.per.g.rotation.y,dx=cam.position.x-s.p.x,dz=cam.position.z-s.p.z,k=(Math.sin(r)*dx+Math.cos(r)*dz)/(Math.hypot(dx,dz)+.01);if(k<-.3){esp=.45;t.unshift('Está de espaldas: da la vuelta para verle la cara');}}
   // exposición, foco y firmeza
   const dif=evEscena(s.luz||s.p)-evCam();const ex=clamp(1.12-Math.abs(dif)/2.6);if(Math.abs(dif)>.9)t.push(dif>0?'Está quemada: cierra el diafragma, baja el ISO o pon ND':'Está oscura: abre el diafragma o sube el ISO');
   const coc=cocDe(q.d);const fo=clamp(1.15-coc/.0045);if(fo<.6)t.push('Fuera de foco: apunta al sujeto y espera al enfoque');
   let mo=1;const vid=tipo!=='foto';if(vid&&(cs().sh<40||cs().sh>140)){mo=.82;t.push('Para video usa obturación cerca de 1/48');}if(!vid&&cs().sh<cs().foc*.7&&!cs().auto){mo=.8;t.push('Obturación lenta: puede salir movida');}
   const es=clamp(1.1-CAM.gris*(vid?1.4:.6));if(es<.6)t.push('Mueve la cámara más suave');
   const ru=clamp(1.05-Math.max(0,Math.log2(cs().iso/400)-G_('camara')*.8)*.09),eq=.80+.035*G_('camara')+.025*G_('lentes');
-  let r=Math.pow(enc,.8)*tam*tapa*(.35+.65*ex)*(.4+.6*fo)*mo*(.5+.5*es)*ru*eq*(cs().auto?.96:1)*(o.luz??1);r=clamp(r*1.04);
+  let r=Math.pow(enc,.8)*tam*tapa*(.35+.65*ex)*(.4+.6*fo)*mo*(.5+.5*es)*ru*eq*esp*(cs().auto?.96:1)*(o.luz??1);r=clamp(r*1.04);
   return{q:r,enc,tam,tapa,ex,fo,es,d:q.d,dif,plano,tips:t,m:q};}
 export function cocDe(z){const f=cs().foc,N=cs().f*(G_('camara')===0?5:G_('camara')===1?1.5:1),s=Math.max(.3,CAM.focoV)*1000;return f*f/(N*(s-f))*Math.abs(z-CAM.focoV)/Math.max(.05,z)/24;}
 // qué hay en el centro, para enfocar
