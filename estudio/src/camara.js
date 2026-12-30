@@ -64,7 +64,7 @@ export function saleVisor(){if(!CAM.visor)return;CAM.visor=P.visor=false;CAM.rec
 let oy=0,op=0,hT=0;export let expBase=1;export const ponExp=e=>expBase=e;
 export function tickCamara(dt){const it=P.item,cn=it==='cam'||it==='gim';const quiere=(cn&&P.apunta||CAM.dron)&&!P.sinControl;if(it==='dron'&&!CAM.dron&&pulso('clicD')&&!P.sinControl)lanza();else if(CAM.dron&&(it!=='dron'||pulso('clicD')||P.carro||P.sinControl))recoge();if(quiere||CAM.dron)entraVisor();else saleVisor();
   if(CAM.dron)vuela(dt);
-  const w=angV(dt);CAM.gris=lerp(CAM.gris,w,Math.min(1,dt*6));if(!CAM.visor){matPant.color.setHex(0x26343c);return;}
+  const w=angV(dt);CAM.gris=lerp(CAM.gris,w,Math.min(1,dt*6));if(!CAM.visor){if(!matPant.map)matPant.color.setHex(0x26343c);return;}
   const c=cs(),[a,b]=lim();if(c.af===false&&CAM.mF===undefined)CAM.mF=CAM.focoV;c.foc=clamp(c.foc,a,b);if(M.rueda){ajusta(KEY[CAM.sel],M.rueda);M.rueda=0;}if(pulso('KeyQ'))CAM.sel=(CAM.sel+KEY.length-1)%KEY.length;if(pulso('KeyR')&&!CAM.sinR)CAM.sel=(CAM.sel+1)%KEY.length;if(pulso('KeyZ'))cambiaF();if(pulso('KeyT'))pasaF();if(pulso('KeyX')){c.auto=!c.auto;ev.emit('aviso',c.auto?'Exposición automática':'Exposición manual',1400);}
   const fov=2*Math.atan(12/c.foc)*180/Math.PI/(CAM.dron?1:1);P.fovF=lerp(P.fovF||cam.fov,fov,Math.min(1,dt*14));
   const[d,p,sj]=enfocaA();CAM.ob=p;CAM.foco=d;if(c.af===false){if(CAM.pull){const q=CAM.pull;q.t+=dt/q.d;const k=suave(0,1,Math.min(1,q.t));CAM.mF=Math.exp(lerp(Math.log(q.a),Math.log(q.b),k));CAM.mT=CAM.mF;if(q.t>=1)CAM.pull=null;}else if(CAM.mT!==undefined)CAM.mF=lerp(CAM.mF,CAM.mT,Math.min(1,dt*9));CAM.focoV=CAM.mF??CAM.focoV;}else{CAM.focoV=lerp(CAM.focoV,d,Math.min(1,dt*(3+G_('camara')*1.6)));if(Math.abs(CAM.focoV-d)<.02)CAM.focoV=d;}

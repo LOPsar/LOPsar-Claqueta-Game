@@ -96,7 +96,7 @@ export function guiaEst(fuera){if(!O)return null;const L=Math.hypot(P.x-O.x,P.z-
 // ---------- acciones
 ACC.caja={txt:()=>{const p=clientes.find(c=>c.st==='paga');if(p)return'Cobrar a '+p.nom+' · '+$$(p.o.pay);const w=clientes.find(c=>c.st==='espera'&&rank(c)===0);if(w)return'Atender a '+w.nom+' · '+w.sv.n;return S.abierto?null:'Abrir el estudio al público';},fn:()=>{const p=clientes.find(c=>c.st==='paga');if(p)return cobraA(p);const w=clientes.find(c=>c.st==='espera'&&rank(c)===0);if(w)return atiende(w);if(!S.abierto)abre();}};
 export function abre(){if(S.min<ABRE||S.min>=CIERRA){aviso('El estudio abre de 8 a. m. a 7 p. m.');return;}S.abierto=true;tSp=4;titulo('Estudio abierto');ev.emit('campana');}
-export function cierraE(){S.abierto=false;aviso('Estudio cerrado. Los que ya están adentro se atienden.');}
+export function cierraE(){S.abierto=false;titulo('Estudio cerrado',1600);aviso('Los que ya están adentro se atienden.');}
 ACC.rotulo={txt:()=>S.abierto?'Cerrar el estudio':'Abrir el estudio',fn:()=>{if(S.abierto){S.cerroD=S.dia;cierraE();}else{S.cerroD=0;abre();}}};
 const editaF=()=>{const o=ED.pendientes('walk')[0];if(!o){aviso(clientes.some(c=>c.st==='posa')?'Primero termina las fotos.':'No hay fotos pendientes.');return;}ED.abre(o,q=>terminaEdicion(o,q));};
 const nP=k=>{const n=ED.pendientes(k).length;return n?' ('+n+')':'';};

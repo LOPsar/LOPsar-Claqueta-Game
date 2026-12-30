@@ -1,12 +1,12 @@
 // El jugador: caminar, manejar, la cámara en primera y tercera persona y lo que lleva en la mano.
-import {THREE,clamp,lerp,rnd,angD,ev,opc,V3,suave,pick} from './base.js';
+import {THREE,MOVIL,clamp,lerp,rnd,angD,ev,opc,V3,suave,pick} from './base.js';
 import {T,M,eje,pulso,tac,pad} from './entrada.js';
 import * as MU from './mundo.js';
 import {suelo,resuelve,rayo,libre,adentro,alt} from './mundo.js';
 import {S,enMano,G_,ITEMS} from './estado.js';
 import {Persona,persona,pisa,esHombre,enMoto,hazYo,YO} from './gente.js';
 import {Carro,FICHAS} from './carros.js';
-import {camaraMod,micMod,gimMod,dronMod,armaMod,extMod} from './equipo.js';
+import {camaraMod,micMod,gimMod,dronMod,armaMod,extMod,matPant} from './equipo.js';
 import {autos,peat,parq,quitaPar,ponJug,actores,fijos,asusta} from './calle.js';
 import {focos,IM,C} from './cielo.js';
 import {chispas,polvo} from './efectos.js';
@@ -17,7 +17,9 @@ export async function hazCuerpo(){const L=S.look;let p;try{if(L.id==='yo')await 
 const v1=V3(),v2=V3(),v3=V3(),q1=new THREE.Quaternion(),eu=new THREE.Euler(0,0,0,'YXZ');
 // ---------- objeto en la mano
 const itG=new THREE.Group();let itM=null;export const objeto=()=>itM;
-export function refrescaItem(){const k=P.forz||(P.carro||P.quieto?null:enMano()),key=k?k+'|'+(k==='cam'||k==='gim'?G_('camara'):k==='dron'?G_('dron'):''):'';if(key===P.itK)return;P.itK=key;P.item=k;P.sac=0;if(itM){itG.remove(itM);itM=null;}if(!P.forz&&(!k||!ITEMS[k]||!ITEMS[k].own())){P.item=null;return;}itM=k==='ext'?extMod():k==='cam'?camaraMod(G_('camara')):k==='gim'?gimMod(G_('camara')):k==='mic'?micMod():k==='dron'?dronMod(G_('dron')):armaMod(k);itG.add(itM);if(!itG.parent)MU.escena.add(itG);}
+export function refrescaItem(){const k=P.forz||(P.carro||P.quieto?null:enMano()),key=k?k+'|'+(k==='cam'||k==='gim'?G_('camara'):k==='dron'?G_('dron'):''):'';if(key===P.itK)return;P.itK=key;P.item=k;P.sac=0;if(itM){itG.remove(itM);itM=null;}if(!P.forz&&(!k||!ITEMS[k]||!ITEMS[k].own())){P.item=null;return;}itM=k==='ext'?extMod():k==='cam'?camaraMod(G_('camara')):k==='gim'?gimMod(G_('camara')):k==='mic'?micMod():k==='dron'?dronMod(G_('dron')):armaMod(k);itG.add(itM);if(!itG.parent)MU.escena.add(itG);IM.mon=(k==='cam'||k==='gim')&&!MOVIL?matPant:null;itM.traverse(cerca1);}
+// en primera persona, lo que llevas en las manos se dibuja delante de las paredes
+function cerca1(m){if(!m.isMesh||m.userData.c1)return;m.userData.c1=1;m.onBeforeRender=r=>{if(!P.tp&&!P.carro&&!P.asi)r.getContext().depthRange(0,.02);};m.onAfterRender=r=>{r.getContext().depthRange(0,1);};}
 function ponItem(dt){refrescaItem();P.sac=Math.min(1,P.sac+dt*4);const vis=itM&&!P.carro&&!P.dron&&!P.oculto&&(P.tp||!!P.per.hi);itG.visible=!!vis&&!(P.visor&&!P.tp);if(!vis)return;const u=itM.userData,b=u.base,ap=P.apunta?1:0;P.apK=lerp(P.apK||0,ap,Math.min(1,dt*12));const k=P.apK,sw=Math.sin(P.bob)*.006*P.v,sy=Math.abs(Math.cos(P.bob))*.007*P.v;
   let ox=lerp(b[0],-(u.ax||0)*-1*(u.arma?0:1),k),oy=lerp(b[1],u.y||-.05,k),oz=lerp(b[2],-(u.ap||.3),k);if(u.arma)ox=lerp(b[0],0,k);oy-=(1-P.sac)*.4;
   if(P.tp){v1.set(lerp(.12,.0,k),lerp(-.28,-.02,k),lerp(-.44,-.4,k));}else v1.set(ox+sw,oy+sy,oz);

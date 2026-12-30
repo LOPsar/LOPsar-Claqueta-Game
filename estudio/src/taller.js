@@ -4,7 +4,7 @@ import {mergeVertices} from 'three/addons/BufferGeometryUtils.js';
 const R=new URL('../rec/tex/',import.meta.url).href;
 export const CAPA={};export let CAPAS=[];
 export const U={uA:{value:null},uN:{value:null},uNoche:{value:0},uMoja:{value:0},uT:{value:0},uViento:{value:.35},uCe:{value:new THREE.Color()},uHo:{value:new THREE.Color()}};
-export const matVidrio=new THREE.MeshPhysicalMaterial({color:0xbfd0d2,roughness:.03,metalness:0,transparent:true,opacity:.16,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false});
+export const matVidrio=new THREE.MeshPhysicalMaterial({color:0xbfd0d2,roughness:.03,metalness:0,transparent:true,opacity:.12,envMapIntensity:1.25,side:THREE.DoubleSide,depthWrite:false});
 export let matMundo,matVent,matLet,matHojas;
 async function imagen(u){const b=await(await fetch(u)).blob();return createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});}
 // las luces que no llegan a un punto no se calculan en ese punto

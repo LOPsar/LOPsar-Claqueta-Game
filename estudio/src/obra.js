@@ -37,8 +37,8 @@ const NEG=['Bazar Lupita','Óptica Clara','Librería Tinta','Zapatería Paso Fin
 const RC=[[0x1c1b19,0xf0e4cc],[0x7c2018,0xf6e8d0],[0x1f3b3a,0xf0d9a4],[0xe9ddc4,0x2a211a],[0x24344e,0xf2e6cf],[0xc98a2b,0x201a12],[0x3b2a4a,0xf0dcc8]];
 // edificio de ciudad: frente en z=0 mirando a +z, cuerpo hacia atrás
 export function edificio(T,w,d,o={}){
-  const R=T.R,pi=o.pisos??R.i(2,5),h0=o.h0??R.r(3.7,4.3),hp=o.hp??R.r(2.95,3.3),H=h0+pi*hp-hp+0,est=o.est??R.p(['yeso','yeso','estuco','ladrillo','ladrillo2','concreto','ladriblanco','yesogasto']);
-  const col=o.col??(['yeso','estuco','yesogasto'].includes(est)?R.p(PAL):est==='concreto'?R.p([0xffffff,0xe8e0d4,0xd0d4d6]):0xffffff),k={capa:est,col,marcoCol:R.p([0xf3ede0,0xe6dccb,0x3a3734,0xd8cfc0])},mcol=R.p([0,.4,.4,1]);
+  const R=T.R,pi=o.pisos??R.i(2,5),h0=o.h0??R.r(3.7,4.3),hp=o.hp??R.r(2.95,3.3),H=h0+pi*hp-hp+0,est=o.est??R.p(['yeso','yeso','estuco','ladrillo','ladrillo2','concreto','ladriblanco','estuco']);
+  const col=o.col??(['yeso','estuco','estuco'].includes(est)?R.p(PAL):est==='concreto'?R.p([0xffffff,0xe8e0d4,0xd0d4d6]):0xffffff),k={capa:est,col,marcoCol:R.p([0xf3ede0,0xe6dccb,0x3a3734,0xd8cfc0])},mcol=R.p([0,.4,.4,1]);
   const nv=Math.max(2,Math.round(w/R.r(2.5,3.4))),paso=w/nv,vw=Math.min(paso*.62,R.r(1.0,1.7)),vh=R.r(1.35,1.75),bal=R.s(.38),alt=R.s(.5);
   // planta baja comercial
   const loc=Math.max(1,Math.round(w/R.r(6,9))),lw=w/loc,H0=[];const zoc=R.p([0x3a3734,0x5a4a3e,0x7a2a22,0x2f4a48,0x8a8478]);

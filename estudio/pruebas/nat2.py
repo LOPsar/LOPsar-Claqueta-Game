@@ -1,0 +1,6 @@
+exec(open('/home/claude/t/juega.py').read())
+js("mE.S.xp=2500;Object.assign(mE.S.gear,{camara:4,gimbal:1});0")
+q=js("(()=>{const l=mMU.LUG_ID.playa;return[l.mk[0],l.mk[1]]})()");js("mE.S.min=1050;0");ir(q[0],q[1],0);sim(2);cierra();foto('k_x3')
+js("mE.S.min=700;0");sim(1);js("mP.P.yaw=2.6;mP.P.pitch=-.15;0");sim(.4);cierra();foto('k_x4')
+ir(60,30,2.2);sim(.5);cierra();foto('k_x5')
+q=js("(()=>{const l=mMU.LUGARES.find(l=>l.tipo==='invernadero');return[l.mk[0],l.mk[1],l.subs[0].x,l.subs[0].z]})()");ir(q[0],q[1],0);js("mP.P.yaw=Math.atan2(mP.P.x-(%f),mP.P.z-(%f));0"%(q[2],q[3]));sim(1);cierra();foto('k_x6')

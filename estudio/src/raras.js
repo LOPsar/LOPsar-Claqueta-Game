@@ -41,7 +41,7 @@ export const RAR=[
 const RID=Object.fromEntries(RAR.map(r=>[r.id,r]));
 const ra=()=>S.fl.ra||(S.fl.ra={});export const hechasR=()=>RAR.filter(r=>ra()[r.id]).length,vistaR=r=>!!ra()[r.id];
 let A=null;/* la rareza en curso: {id,tick,fin,...} */export const enRareza=()=>!!A,ARN={on:false};
-const ocupado=()=>A||S.gig||S.sq.act||window.J.cine||P.caido;
+const ocupado=()=>A||S.gig||S.sq.act||H2.toma&&H2.toma()||window.J.cine||P.caido;
 function empieza(o){A={t:0,ob:[],per:[],...o};ev.emit('destino');return A;}
 const mete=g=>{escena.add(g);A.ob.push(g);return g;},gente=p=>{escena.add(p.g);actores.add(p);A.per.push(p);return p;};
 function limpia(){if(!A)return;const a=A;A=null;a.alSalir&&a.alSalir();a.ob.forEach(g=>g.removeFromParent());a.per.forEach(p=>{actores.delete(p);p.quita&&p.quita();});barra(null);P.grav=1;P.sinControl=false;P.fijaVista=false;IM.hue=0;IM.onda=0;IM.ruido=0;IM.sat2=0;IM.flash=0;Persona.cab=opc.cabezon?1.9:1;if(['tenso','mudo'].includes(mus.modo))mus.modo=null;P.fovR=0;ev.emit('destino');}
@@ -51,7 +51,7 @@ function logra(id,txt){const r=RID[id],nueva=!ra()[id];ra()[id]=S.dia;limpia();i
 let ba;function barra(v,t,c){if(!ba){ba=h('div',{id:'ojo',class:'rara'},h('b'),h('i',{},h('u')));$('#hud').append(ba);}ba.style.display=v===null?'none':'block';if(v===null)return;const x=tr(t);if(ba.firstChild.textContent!==x)ba.firstChild.textContent=x;ba.lastChild.firstChild.style.width=clamp(v)*100+'%';ba.classList.toggle('mal',!!c);}
 const mt={},M=(c,o={})=>{const k=c+JSON.stringify(o);return mt[k]||(mt[k]=new THREE.MeshStandardMaterial({color:c,roughness:.8,...o}));},luzM=(c,e=3)=>M(c,{emissive:c,emissiveIntensity:e});
 const me=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=q.receiveShadow=true;g.add(q);return q;},B=(w,a,d)=>new THREE.BoxGeometry(w,a,d),CY=(a,b,l,n=16)=>new THREE.CylinderGeometry(a,b,l,n),LA=(p,n=28)=>new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(...q)),n),SF=(r,n=20)=>new THREE.SphereGeometry(r,n,n*.7|0);
-const haz=(r,l,c,o=.16)=>new THREE.Mesh(new THREE.CylinderGeometry(.08,r,l,28,1,true).translate(0,-l/2,0),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,fog:false}));
+const haz=(r,l,c,o=.16)=>new THREE.Mesh(new THREE.CylinderGeometry(.08,r,l,28,1,true).translate(0,-l/2,0),new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(c)},o:{value:o*2.2},l:{value:l}},vertexShader:'uniform float l;varying float h;varying vec3 n,w;void main(){h=-position.y/l;n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);w=normalize(-q.xyz);gl_Position=projectionMatrix*q;}',fragmentShader:'uniform vec3 c;uniform float o;varying float h;varying vec3 n,w;void main(){float e=pow(abs(dot(normalize(n),normalize(w))),1.6);gl_FragColor=vec4(c*o*e*pow(1.-h,1.3)*.55,1.);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
 const di=(n,t,p)=>ev.emit('dice',t,p||null,n);
 // ---------- quienes esperan en su rincón
 const DA=new Map();let tD=0;const QUI={hongo:['mateo',{ropa:'#7d8a4a'},'Un tipo sin zapatos','Compartir la merienda'],abuela:['carmen',{},'Doña Refugio'],paloma:['luis',{},'Don Abel'],jefe:['andres',{ropa:'#4a1a6a',esc:1.02},'Sir Tornillo'],luna:['rosa',{ropa:'#b8c4d0'},'La ingeniera Mercedes'],zombis:['kevin',{},'Un asistente nervioso'],estatua:['samuel',{ropa:'#c9a24a'},'La estatua'],baile:['nia',{ropa:'#d04a8a'},'La que empezó el baile'],hormiga:['carmen',{ropa:'#5a7a4a'},'La señora del té'],peces:['tito',{},'El señor del balde'],mimo:['kenji',{ropa:'#f0f0f0'},'El mimo']};
@@ -68,7 +68,7 @@ function rincones(dt){tD-=dt;if(tD<0){tD=.9;for(const r of RAR){const o=DA.get(r
   for(const[id,o]of DA){if(o.p&&!(A&&A.id===id)){const d=dP(o.x,o.z);if(id==='estatua'){o.p.vel=0;oro(o.p);}else o.p.look=d<6?P.ojo:null;o.p.tick(dt,cam);}
     if(id==='llamada'&&!A&&RID.llamada.ho()&&!vistaR(RID.llamada)){o.rt=(o.rt||0)-dt;const d=dP(o.x,o.z);if(o.rt<0&&d<55){o.rt=3.4;SON.timbre(clamp(1-d/58));}}}}
 const saluda=(o,n,tx,op)=>dialogo(n,tx,op,{per:o.p,adios:'Mejor no.'});
-CERCA.push(()=>{const L=[];if(A){const l=A.cerca&&A.cerca();return l||null;}for(const[id,o]of DA){if(dP(o.x,o.z)>4)continue;const r=RID[id],f=(txt,fn,R=2.6)=>L.push({txt,x:o.x,z:o.z,r:R,p:-.3,fn:()=>{if(S.gig||S.sq.act){aviso('Termina primero lo que tienes entre manos.');return;}if(!ocupado())fn();}});
+CERCA.push(()=>{const L=[];if(A){const l=A.cerca&&A.cerca();return l||null;}for(const[id,o]of DA){if(dP(o.x,o.z)>4)continue;const r=RID[id],f=(txt,fn,R=2.6)=>L.push({txt,x:o.x,z:o.z,r:R,p:-.3,fn:()=>{if(S.gig||S.sq.act||H2.toma&&H2.toma()){aviso('Termina primero lo que tienes entre manos.');return;}if(!ocupado())fn();}});
    if(id==='bosque')f(NOCHE()?'Cruzar el portón':'Mirar el portón',()=>NOCHE()?JUEGO.bosque(o):aviso('«Cerrado desde 1987». Las bisagras tienen aceite nuevo. Alguien lo abre de noche.',5000));
    else if(id==='llamada')f('Contestar',()=>vistaR(r)?aviso('Da tono. Por suerte.',2600):r.ho()?JUEGO.llamada(o):aviso('No suena. Alguien rayó en el vidrio: «3 a. m.»',3600));
    else if(id==='luna'){if(vistaR(r)&&NOCHE()===false)f('Mirar el cohete',()=>aviso('Todavía huele a queso.',2600));else if(!vistaR(r))f('Hablar',()=>JUEGO.luna(o));}
@@ -132,7 +132,7 @@ async function viaje(o){const c=[o.x,o.z],yo=empieza({id:'hongo',n:0,h:[],lu:[],
   if(t>150||dP(...c)>70)fin();};}
 // ---------- 3 · Eso no es un helicóptero
 function platillo(){const g=new THREE.Group(),m=M(0x9aa4ac,{metalness:.9,roughness:.22});me(g,LA([[0,1.1],[1.1,1.02],[1.5,.7],[3.6,.12],[4.1,-.12],[3.4,-.4],[1.4,-.75],[0,-.8]],48),m);me(g,LA([[0,2],[.7,1.86],[1.2,1.4],[1.32,.86],[0,.86]],32),new THREE.MeshPhysicalMaterial({color:0x7ad0c0,transparent:true,opacity:.5,roughness:.05,emissive:0x2a8a7a,emissiveIntensity:.8}));const l=[];for(let i=0;i<14;i++){const a=i/14*6.283;l.push(me(g,SF(.15,10),new THREE.MeshStandardMaterial({color:0xffffff,emissive:[0x5aff9a,0xffd25a,0xff5a8a][i%3],emissiveIntensity:3}),Math.cos(a)*3.55,-.32,Math.sin(a)*3.55));}const hz=haz(2.6,12,0x9affd0,.14);hz.position.y=-.6;g.add(hz);g.userData={l,hz};return g;}
-function vePlatillo(dt){const r=RID.platillo,l=lugar(r);if(!l||A||vistaR(r)||!NOCHE()||S.gig||S.sq.act||P.carro&&Math.abs(P.carro.v)>9)return;if(dP(l.x,l.z)>40||!listas(l.x,l.z,34))return;const p=punto(r);if(p)ovni(p);}
+function vePlatillo(dt){const r=RID.platillo,l=lugar(r);if(!l||A||vistaR(r)||!NOCHE()||S.gig||S.sq.act||H2.toma&&H2.toma()||P.carro&&Math.abs(P.carro.v)>9)return;if(dP(l.x,l.z)>40||!listas(l.x,l.z,34))return;const p=punto(r);if(p)ovni(p);}
 async function ovni(p){const yo=empieza({id:'platillo'}),g=mete(platillo());g.position.set(p[0]+60,p[2]+70,p[1]-50);const cb=await animal('caballo').catch(()=>null);if(A!==yo){cb&&cb.quita();return;}if(cb){cb.g.position.set(p[0],p[2],p[1]);cb.pon('idle');}yo.cb=cb;yo.alSalir=()=>cb&&cb.quita();SON.ovni(1);aviso('¿Oíste eso?',2400);
  yo.obj=()=>yo.t<4?null:[tr('Eso no es un helicóptero'),tr('Tómale una foto antes de que se vaya')];
  yo.foto=u=>{const w=V3().subVectors(g.position,cam.position),d=w.length();w.normalize();const f=V3();cam.getWorldDirection(f);if(d>90||f.dot(w)<.93){aviso('Esa no salió. Está arriba del caballo.');return true;}yo.ft=yo.t;P.sinControl=true;titulo('Te vio',2200);SON.susto();return true;};
@@ -251,3 +251,4 @@ export const objetivoR=()=>A&&A.obj?A.obj():null,destinoR=()=>A&&A.dest?A.dest()
 export const marcasR=()=>{if(!A||!A.marca)return[];const m=A.marca();return m?[{x:m.x,z:m.z,c:'#c06ae0',g:6}]:[];};
 export const deja=()=>{if(!A)return false;if(MU.arena()){saleArena().then(limpia);return true;}limpia();return true;};
 export function pruebaR(id){if(id==='platillo'){const p=punto(RID.platillo);return p&&ovni(p);}const o=DA.get(id);return o?JUEGO[id](o):null;}export const _r={get A(){return A;},DA,RID,JUEGO,punto,lugar,limpia};
+H2.rara=()=>!!A;
