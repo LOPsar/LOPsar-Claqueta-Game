@@ -19,7 +19,7 @@ import {IM,C,focos} from './cielo.js';
 import {hueco} from './accion.js';
 import {asiento} from './secundarias.js';
 import {H as H2} from './acciones.js';
-import {eje as eje2,T} from './entrada.js';
+import {eje as eje2,pulso as pulso2} from './entrada.js';
 import {tr} from './idioma.js';
 const NOCHE=()=>S.min>=1230||S.min<300,DIA=()=>S.min>=390&&S.min<1140,H1=(a,b)=>()=>S.min>=a&&S.min<b;
 const L1=t=>LUGARES.find(l=>l.tipo===t),dP=(x,z)=>Math.hypot(x-P.x,z-P.z),J=()=>window.J;
@@ -213,7 +213,7 @@ JUEGO.baile=o=>saluda(o,QUI.baile[2],'No puedo parar. Empecé el martes. La úni
 function baila(o){const yo=empieza({id:'baile',ac:0,fa:0,n:0,T:28,ps:[]}),c=[o.x,o.z];o.p.pon('baila2');['mateo','rosa','kevin','camila','diego'].filter(i=>i!==S.look.id).slice(0,MOVIL?3:5).forEach((id,i)=>{const p=personaYa(id);if(!p)return;const q=hueco(o.x,o.z,2.5,5.5,i*1.25+1,o.y+2);p.g.position.set(q[0],q[2],q[1]);p.g.rotation.y=rnd(6);p.pon(pick(['baila','baila2','baila3','baila4']));gente(p);});
  if(!fle){fle=h('div',{id:'fle'});$('#hud').append(fle);}fle.innerHTML='';fle.style.display='block';const cs=[...Array(4)].map(()=>{const e=h('b');fle.append(e);return e;}),me2=h('i');fle.append(me2);P.sinControl=true;P.tp=true;mus.modo='mudo';titulo('Sigue las flechas',2600);aviso(window.matchMedia&&document.body.classList.contains('tactil')?'Empuja la palanca hacia donde diga la flecha cuando llegue al centro.':'Aprieta W, A, S o D cuando la flecha llegue al centro.',4600);
  yo.alSalir=()=>{fle.style.display='none';P.tp=!!opc.tp;P.per.arriba(null);P.per.pon('parado');};yo.obj=()=>[tr('Fiebre de martes'),tr('Aciertos')+' '+yo.ac+' · '+tr('faltan')+' '+Math.max(0,yo.T-yo.n)+' · E '+tr('para salir')];const L=yo.L=[];let prox=2.6,b=0,an=[0,0];const BP=.56;
- yo.tick=dt=>{if(Math.hypot(P.x-o.x,P.z-o.z)>18||T.KeyE&&yo.t>1.5){limpia();aviso('Dejaste de bailar. La fiebre sigue ahí.');return;}A.per.forEach(p=>p.tick(dt,cam));o.p.tick(dt,cam);const t=yo.t;yo.bt=(yo.bt||0)+dt;if(yo.bt>=BP/2){yo.bt-=BP/2;b++;if(b%2===0)SON.bombo(.5);else SON.platillo(.16);if(b%8===4)SON.caja2(.3);if(b%4===0)SON.nota([45,45,48,43][(b/4|0)%4],.5,.16);if(b%2===1)SON.nota([57,60,64,67,69][(b*7)%5],.2,.05);}
+ yo.tick=dt=>{if(Math.hypot(P.x-o.x,P.z-o.z)>18||(p=>p&&yo.t>1.5)(pulso2('KeyE'))){limpia();aviso('Dejaste de bailar. La fiebre sigue ahí.');return;}A.per.forEach(p=>p.tick(dt,cam));o.p.tick(dt,cam);const t=yo.t;yo.bt=(yo.bt||0)+dt;if(yo.bt>=BP/2){yo.bt-=BP/2;b++;if(b%2===0)SON.bombo(.5);else SON.platillo(.16);if(b%8===4)SON.caja2(.3);if(b%4===0)SON.nota([45,45,48,43][(b/4|0)%4],.5,.16);if(b%2===1)SON.nota([57,60,64,67,69][(b*7)%5],.2,.05);}
   const ac=yo.n>14?.62:.9;if(t>prox&&L.length+yo.n<yo.T){prox=t+ac+(Math.random()<.2?ac*.5:0);L.push({k:ri(0,3),t:t+1.5});}
   const e=eje2(),d=Math.abs(e[0])>Math.abs(e[1])?(e[0]>.5?3:e[0]<-.5?2:-1):(e[1]>.5?1:e[1]<-.5?0:-1),nu=d>=0&&d!==yo.ud;yo.ud=d;const q=L[0];cs.forEach((x,i)=>{const z=L[i];x.style.display=z?'block':'none';if(z){x.textContent=FL[z.k][0];x.style.left=50+(z.t-t)*30+'%';x.style.opacity=clamp(1.3-(z.t-t));}});
   const juz=ok=>{L.shift();yo.n++;if(ok){yo.ac++;SON.ficha();P.per.pon(pick(['baila','baila2','baila3','baila4']),{fade:.2});me2.className='ok';}else{yo.fa++;SON.mal();P.per.pon('tambalea',{fade:.2});me2.className='no';}setTimeout(()=>me2.className='',160);};

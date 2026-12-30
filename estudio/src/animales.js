@@ -13,7 +13,7 @@ export class Animal{constructor(n,g){this.n=n;this.g=new THREE.Group();const c=c
   get x(){return this.g.position.x;}get z(){return this.g.position.z;}
   pon(k,vel=1){if(!this.ac[k])k=Object.keys(this.ac)[0];if(this.cl===k){this.ac[k].timeScale=vel;return;}const a=this.ac[k];a.reset().setEffectiveWeight(1).fadeIn(.25).play();a.timeScale=vel;a.time=Math.random();if(this.cl)this.ac[this.cl].fadeOut(.25);this.cl=k;}
   va(x,z,v,dt){const g=this.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<.05)return d;const m=Math.min(d,v*dt),n={x:g.position.x+dx/d*m,z:g.position.z+dz/d*m};MU.resuelve(n,.2,g.position.y,.5,.4);g.position.x=n.x;g.position.z=n.z;g.position.y+=(suelo(n.x,n.z,g.position.y+.5)-g.position.y)*Math.min(1,dt*10);g.rotation.y+=angD(Math.atan2(dx,dz),g.rotation.y)*Math.min(1,dt*7);return d;}
-  tick(dt){this.mx.update(dt);}quita(){MU.escena.remove(this.g);this.mx.stopAllAction();}}
+  tick(dt){this.mx.update(dt);}quita(){MU.escena.remove(this.g);this.g.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.dispose();});this.mx.stopAllAction();}}
 export const animal=async n=>new Animal(n,await pide(n));
 // sigue al jugador
 export function sigue(a,dt){const d=Math.hypot(P.x-a.x,P.z-a.z);if(d>30){a.g.position.set(P.x+Math.sin(P.yaw)*3,P.y,P.z+Math.cos(P.yaw)*3);}if(d>1.9){const v=d>5?5.5:2.4;a.pon(v>3?'run':'trot',1);a.va(P.x,P.z,v,dt);}else a.pon(a.q>4?'sit':'idle');a.q=d>1.9?0:(a.q||0)+dt;a.tick(dt);}

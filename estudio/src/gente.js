@@ -74,9 +74,9 @@ export class Persona{
     const q=Persona.cal,far=d>(q>1?17:q>0?12:8)*(cam?.zf||1),quiere=!far&&d<(q>1?6.5:q>0?4.6:3)*(cam?.zf||1)||this.fijaHi;
     if(quiere){const h=plantillaHi(this.id,this.fijaHi);if(h.ok&&!this.hi)this.montaHi(h);}else if(this.hi&&d>8*(cam?.zf||1))this.quitaHi();
     const usa=this.hi&&!far;this.L1.visible=!usa&&!far;this.L2.visible=!usa&&far;if(this.hi)this.hi.forEach(m=>m.visible=usa);}
-  montaHi(h){h.usan=(h.usan||0)+1;this.hR=h;this.hi=h.ok.map(p=>{let mt=p.mat;const u=this.opc;if(p.n==='ropa'&&u.ropa!=null){mt=mt.clone();mt.color.set(u.ropa);}if(p.n==='pelo'&&u.pelo!=null){mt=mt.clone();mt.color.set(u.pelo);}
+  montaHi(h){h.usan=(h.usan||0)+1;this.hR=h;this.hi=h.ok.map(p=>{let mt=p.mat;const u=this.opc;if(p.n==='ropa'&&u.ropa!=null){mt=mt.clone();mt.userData={...mt.userData,copia:1};mt.color.set(u.ropa);}if(p.n==='pelo'&&u.pelo!=null){mt=mt.clone();mt.userData={...mt.userData,copia:1};mt.color.set(u.pelo);}
       const m=new THREE.SkinnedMesh(p.geo,mt);m.frustumCulled=false;m.castShadow=!/cejas|pestanas|ojos|dientes/.test(p.n);m.receiveShadow=true;if(p.dic){m.morphTargetDictionary=p.dic;m.morphTargetInfluences=Object.keys(p.dic).map(()=>0);}Object.assign(m.userData,p.ej||{});m.renderOrder=p.n==='ojos'?1:p.n==='cejas'||p.n==='pestanas'?2:0;m.bind(new THREE.Skeleton(this.b,p.inv),new THREE.Matrix4());this.g.add(m);return m;});}
-  quitaHi(){this.hi.forEach(m=>this.g.remove(m));this.hi=null;this.hR.usan--;this.hR=null;}
+  quitaHi(){this.hi.forEach(m=>{this.g.remove(m);m.skeleton&&m.skeleton.dispose();if(m.material.userData.copia)m.material.dispose();});this.hi=null;this.hR.usan--;this.hR=null;}
   tick(dt,cam){
     const g=this.g;if(cam){esf.center.copy(g.position);esf.center.y+=.9;esf.radius=1.4;const d=cam.position.distanceTo(esf.center);this.dc=d;const ve=cam.fr?cam.fr.intersectsSphere(esf):true;g.visible=(ve||d<6)&&d<(this.lejos||140);
       this.nivel(d,cam);this.acu+=dt;const cad=!g.visible?.25:d>60?.12:d>28?.05:0;if(this.acu<cad){return;}dt=this.acu;this.acu=0;}
@@ -117,7 +117,7 @@ export class Persona{
   // orienta la mano: hacia dónde van los dedos y hacia dónde mira la palma (direcciones del mundo)
   palma(l,dir,pal){const m=this.hi&&this.hi.find(q=>q.userData['ej'+l]);if(!m)return;const[a,n]=m.userData['ej'+l],B=new THREE.Matrix4().makeBasis(a,n,new THREE.Vector3().crossVectors(a,n)),d=dir.clone().normalize(),p=pal.clone().addScaledVector(d,-pal.dot(d)).normalize(),W=new THREE.Matrix4().makeBasis(d,p,new THREE.Vector3().crossVectors(d,p)),q=new THREE.Quaternion().setFromRotationMatrix(W.multiply(B.transpose())),w=this.h['wr'+l];w.parent.updateWorldMatrix(true,false);w.quaternion.copy(w.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));w.updateWorldMatrix(false,false);}
   cabeza(o=new THREE.Vector3()){this.h.head.updateWorldMatrix(true,false);return this.h.head.getWorldPosition(o).add(v2.set(0,.1*this.esc,0));}
-  quita(){this.hi&&this.quitaHi();this.g.removeFromParent();this.mat.dispose();}
+  quita(){this.hi&&this.quitaHi();this.g.removeFromParent();this.g.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)o.skeleton.dispose();});this.mat.dispose();}
 }
 Persona.cal=1;
 export async function persona(id,o){return new Persona(await plantilla(id),id,o);}
