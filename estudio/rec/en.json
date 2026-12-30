@@ -3120,5 +3120,21 @@
 "¿Cómo va la tarde? Acordate: primero la persona, después el foco.": "How's the afternoon going? Remember: the person first, then the focus.",
 "¿Trabajando a esta hora? Acordate: primero la persona, después el foco.": "Working at this hour? Remember: the person first, then the focus.",
 "Retomas donde quedaste: ya tienes": "Picking up where you left off: you already have",
-"Está de espaldas: da la vuelta para verle la cara": "They're facing away: walk around to see their face"
+"Está de espaldas: da la vuelta para verle la cara": "They're facing away: walk around to see their face",
+"Rendimiento": "Performance",
+"Se queda como está, aunque vaya lento.": "Stays as it is, even if it runs slowly.",
+"El juego se acomoda solo a tu compu. Nivel actual": "The game adapts to your computer. Current level",
+"de 6.": "of 6.",
+"Solo": "Automatic",
+"Máximo": "Maximum",
+"Medir mi compu": "Test my computer",
+"Mostrar cuadros por segundo": "Show frames per second",
+"Midiendo tu compu. Son unos 20 segundos: no toques nada.": "Testing your computer. It takes about 20 seconds: don't touch anything.",
+"Tu compu": "Your computer",
+"Detalle": "Detail",
+"cuadros por segundo": "frames per second",
+"Quedó en el nivel": "Set to level",
+"Aun así va lento: cierra otros programas pesados y revisa que la compu esté enchufada.": "It still runs slowly: close other heavy programs and check that the computer is plugged in.",
+"Tu navegador está usando la tarjeta gráfica integrada. Si tienes otra más potente, elígela para tu navegador en Windows: Configuración, Pantalla, Gráficos.": "Your browser is using the integrated graphics card. If you have a more powerful one, choose it for your browser in Windows: Settings, Display, Graphics.",
+"Automático": "Automatic"
 }

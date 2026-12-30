@@ -29,6 +29,7 @@ Section
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   CreateShortcut "$DESKTOP\Claqueta Studio.lnk" "$INSTDIR\Claqueta Studio.exe"
   CreateShortcut "$SMPROGRAMS\Claqueta Studio.lnk" "$INSTDIR\Claqueta Studio.exe"
+  WriteRegStr HKCU "Software\Microsoft\DirectX\UserGpuPreferences" "$INSTDIR\Claqueta Studio.exe" "GpuPreference=2;"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Claqueta Studio" "DisplayName" "Claqueta Studio"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Claqueta Studio" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Claqueta Studio" "DisplayIcon" "$INSTDIR\Claqueta Studio.exe"
@@ -37,6 +38,7 @@ Section Uninstall
   RMDir /r "$INSTDIR"
   Delete "$DESKTOP\Claqueta Studio.lnk"
   Delete "$SMPROGRAMS\Claqueta Studio.lnk"
+  DeleteRegValue HKCU "Software\Microsoft\DirectX\UserGpuPreferences" "$INSTDIR\Claqueta Studio.exe"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Claqueta Studio"
 SectionEnd
 ''')
