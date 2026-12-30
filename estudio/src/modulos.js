@@ -14,6 +14,7 @@ import * as MP from './mapa.js';
 import * as OF from './offline.js';
 import * as TR from './trabajos.js';
 import * as SE from './secundarias.js';
+import * as LI from './libre.js';
 import * as RA from './raras.js';
 import * as HI from './historia.js';
 import * as NE from './negocios.js';
@@ -46,7 +47,7 @@ export function inicia(j){J=j;AU.inicia();CIN.iniciaCine(J);iniciaHub();NE.rotul
   ev.on('bajaYa',()=>{const c=P.carro;if(c){c.v=0;c.vf=0;c.y=suelo(c.x,c.z,c.y+1);baja();}});ev.on('hub',()=>{if($('#ini')&&!$('#ini').hidden)menu();});ev.on('suelto',()=>{if(J.jugando&&!J.cine&&!UI.hayVent()&&!telAb()&&!J.pausa&&!UI.dial.on&&document.hasFocus())pausa();});
   CERCA.push(()=>{if(TR.RS)return null;const o=[];for(const p of peat){if(p.estado!=='anda'&&p.estado!=='quieto'||p.huye>0||p.cruza&&!p.espera)continue;const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<2.1)o.push({txt:'Saludar',x:p.x,z:p.z,r:2,p:2.2,fn:()=>{p.estado='quieto';p.quiT=5;p.p.pon('parado2');p.p.mira(P.ojo);p.g.rotation.y=Math.atan2(P.x-p.x,P.z-p.z);p.p.arriba(Math.random()<.5?'saluda':'habla',{loop:false});ev.emit('dice',frase(),p.p,null);}});}return o;});calcD();}
 // ---------- destino y ruta
-function calcD(){const t=S.trk;if(MU.arena()){MP.D.dest=null;MP.D.ruta=[];return;}if(RA.enRareza()){MP.D.dest=RA.destinoR();MP.D.ruta=MP.D.dest?MP.ruta(P,MP.D.dest):[];return;}MP.D.dest=SE.destinoSec()||TR.destino()||(S.gig||S.sq.act?null:HI.destinoHist())||null;MP.D.ruta=MP.D.dest?MP.ruta(P,MP.D.dest):[];}
+function calcD(){const t=S.trk;if(MU.arena()){MP.D.dest=null;MP.D.ruta=[];return;}if(RA.enRareza()){MP.D.dest=RA.destinoR();MP.D.ruta=MP.D.dest?MP.ruta(P,MP.D.dest):[];return;}MP.D.dest=LI.enLibre()?null:SE.destinoSec()||TR.destino()||(S.gig||S.sq.act?null:HI.destinoHist())||null;MP.D.ruta=MP.D.dest?MP.ruta(P,MP.D.dest):[];}
 let tD=0;function tickDest(dt){tD-=dt;if(tD<0){tD=1;const a=MP.D.dest;calcD();const d=MP.D.dest;if(d&&S.trk&&S.trk.manual&&Math.hypot(d.x-P.x,d.z-P.z)<9){S.trk=null;aviso('Llegaste.');calcD();}}const d=MP.D.dest;if(!d||J.cine||!J.jugando||P.dentro||CAM.visor){ponHaz(null);return;}const q=Math.hypot(d.x-P.x,d.z-P.z);ponHaz(q>11?{x:d.x,y:suelo(d.x,d.z,900)>20?0:suelo(d.x,d.z,P.y+20),z:d.z}:null);}
 export function tick(dt,a){MP.tickRuta(dt);TR.tickTrabajos(dt,a);SE.tickSec(dt);RA.tickRaras(dt);AN.tickAnimales(dt,cam);NE.tickBasket(a?dt:0);NE.tickEnemigos(a?dt:0);HI.tickHistoria(dt,a&&!J.cine&&!telAb());AU.tickAudio(dt);tickCompu(dt);tickRadio(P.carro&&a&&P.carro.tipo!=='moto'?P.carro:P.carro&&P.carro.tipo!=='moto'&&!J.cine&&J.jugando?P.carro:null);tickDest(dt);tickGuia(J,dt);}
 export const cine=dt=>CIN.tickCine(dt),toma=q=>TR.tomaClic(q)||false,mapa=()=>MP.grande(),viaje=()=>MP.grande(1);

@@ -41,8 +41,8 @@ export const NOMBRES=['Ana','Luis','Sofía','Mateo','Valeria','Diego','Camila','
 export const ACHS=[
  ['a1','Abrir las puertas','Atiende a tu primer cliente.',s=>s.stats.served>=1,40],
  ['a2','Local concurrido','Atiende a 25 clientes.',s=>s.stats.served>=25,200],
- ['a3','Primer encargo','Entrega un proyecto de video.',s=>s.stats.jobs>=1,300],
- ['a4','Perfeccionista','Saca 5 estrellas en un servicio.',s=>s.stats.five>=1,250],
+ ['a3','Primer encargo','Entrega un proyecto de video.',s=>s.stats.jobs>=1,150],
+ ['a4','Perfeccionista','Saca 5 estrellas en un servicio.',s=>s.stats.five>=1,120],
  ['a5','Equipo completo','Contrata a los 3 tipos de personal.',s=>Object.values(s.staff).every(v=>v>=1),800],
  ['a6','Cine en 4K','Compra la cámara de cine 4K.',s=>s.gear.camara>=3,600],
  ['a7','Primer millar','Gana $1,000 en total.',s=>s.earned>=1000,150],
