@@ -65,6 +65,8 @@ function puesto1(su,tt,hacia,base){const al=su.alto||1.7,p=su.p,per=!!su.per,by=
 function marca(){const t=RS.list[RS.i];if(!t)return;RS.t=t;RS.su=sujeto(t.sub,t.tt);H.marca={su:RS.su,pie:t.tt==='aereo'?null:puesto(RS.su,t.tt,RS.L.mk,RS.L.y),n:RS.L.subs[t.sub].n};}
 export function tomaClic(q){if(!RS||RS.fin)return false;if(RS.libre)return LI.clic(q);if(!RS.t)return false;if(q==='clic'){const f=reqs().find(r=>!r[0]);if(f){aviso(f[1]);return true;}if(!CAM.visor){aviso('Clic derecho para mirar por la cámara.');return true;}CAM.rec=true;CAM.tRec=0;ev.emit('rec');GR.empieza();}else if(CAM.rec){CAM.rec=false;ev.emit('rec');corta1();}return true;}
 // si se suelta antes de terminar, se guarda el pedazo más largo por si acaso
+ev.on('cortaV',()=>{if(!CAM.rec)return;if(RS&&RS.libre)return LI.corta();CAM.rec=false;if(RS&&!RS.fin)corta1();else GR.para(false);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM.rec)ev.emit('cortaV');});
 function corta1(){const g=GR.para(true);if(g&&RS&&(!RS.cl||g.d>RS.cl.d))RS.cl=g;}
 const reqs=()=>{const t=RS.t,T=TT[t.tt],r=[[P.item===T.it||T.it==='dron'&&!!CAM.dron,{cam:'Cámara en mano',gim:'Estabilizador en mano',dron:'Dron en mano'}[T.it]]];if(T.ad)r.push([S.hot.includes('mic'),'Micrófono en la barra']);return r;};
 export function tickRodaje(dt){if(!RS||RS.fin)return;if(RS.libre)return LI.tick(dt);if(!RS.t)return;RS.act.forEach(p=>p.tick(dt,D.cam));if(RS.clima){H.lluvia=.8;}else if(H.lluvia)H.lluvia=0;const t=RS.t;CAM.modo='video';if(Math.hypot(P.x-RS.L.mk[0],P.z-RS.L.mk[1])>170){aviso('Te alejaste del rodaje. Lo puedes retomar desde el lugar.');return termina(true);}
